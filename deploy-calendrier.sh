@@ -72,6 +72,30 @@ else
   systemctl enable --now docker
 fi
 
+# ---------- DNS des conteneurs ----------
+# Sur Ubuntu, /etc/resolv.conf pointe vers le stub systemd-resolved (127.0.0.53).
+# Cette adresse est recopiée telle quelle dans les conteneurs, où rien n'écoute
+# dessus : toute résolution DNS y échoue (« connection refused »). On impose donc
+# des résolveurs publics au démon Docker, sauf si une configuration existe déjà.
+if grep -q '127\.0\.0\.53' /etc/resolv.conf 2>/dev/null; then
+  if [ -f /etc/docker/daemon.json ]; then
+    if grep -q '"dns"' /etc/docker/daemon.json; then
+      msg "DNS des conteneurs déjà configuré dans /etc/docker/daemon.json"
+    else
+      msg "ATTENTION : /etc/docker/daemon.json existe sans clé \"dns\""
+      echo "    Le stub systemd-resolved (127.0.0.53) va casser la résolution DNS"
+      echo "    dans les conteneurs. Ajoute manuellement :  \"dns\": [\"1.1.1.1\", \"8.8.8.8\"]"
+      echo "    puis :  systemctl restart docker"
+    fi
+  else
+    msg "Correction du DNS des conteneurs (stub systemd-resolved détecté)"
+    mkdir -p /etc/docker
+    printf '{\n  "dns": ["1.1.1.1", "8.8.8.8"]\n}\n' > /etc/docker/daemon.json
+    systemctl restart docker
+    sleep 5
+  fi
+fi
+
 # Compose v2 (plugin) ou v1 (binaire séparé)
 if docker compose version >/dev/null 2>&1; then
   DC="docker compose"
@@ -132,6 +156,11 @@ services:
     image: caddy:2-alpine
     container_name: calendrier-caddy
     restart: unless-stopped
+    # Caddy doit joindre Let's Encrypt : résolveurs publics explicites, pour ne
+    # pas dépendre du /etc/resolv.conf de l'hôte (stub systemd-resolved).
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
     ports:
       - "80:80"
       - "443:443"
