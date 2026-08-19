@@ -1,0 +1,9 @@
+services:
+  calendrier:
+    build: .
+    image: calendrier-strategique:latest
+    container_name: calendrier-strategique
+    restart: unless-stopped
+    ports:
+      # Change le port hôte si 8080 est déjà pris sur le VPS
+      - "8080:80"
