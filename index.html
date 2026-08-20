@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calendrier stratégique 2026 — 2027</title>
-<meta name="description" content="Calendrier stratégique des salons et forums défense, sécurité, technologie, smart city et risque géopolitique. Maroc, Afrique, Europe, Golfe, international. Septembre 2026 — décembre 2027.">
+<meta name="description" content="Calendrier stratégique des salons et forums sécurité, technologie, défense, smart city et risque géopolitique. Maroc, Afrique, Europe, Golfe, Asie, Amériques. Septembre 2026 — décembre 2027.">
 <meta name="theme-color" content="#E9EAE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,23 +71,50 @@ h1 em{font-style:italic;color:var(--ink-2)}
 .chip:hover{border-color:var(--ink-3)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .chip.ia[aria-pressed="true"]{background:var(--ia);border-color:var(--ia)}
+.chip.tout{border-style:dashed}
 .sep{flex:none;width:1px;height:20px;background:var(--line)}
 
 .quarter{margin-top:34px}
 .quarter > h2{font-family:"IBM Plex Sans",sans-serif;font-size:11px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
   padding-bottom:9px;border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:1fr;gap:9px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+
+.row{display:grid;grid-template-columns:1fr;gap:9px;padding:20px 0;
+  border-bottom:1px solid var(--line-soft);cursor:pointer;
+  transition:background .12s;margin-inline:-10px;padding-inline:10px}
+.row:hover{background:rgba(21,26,28,.028)}
 .row.hidden{display:none}
 .when{display:flex;align-items:baseline;gap:7px;font-weight:500}
 .when .d{font-size:1.05rem}
 .when .m{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
 .what h3{font-size:1.2rem;line-height:1.25;margin-bottom:4px}
+.what h3 a{text-decoration:none;border-bottom:1px solid var(--line-soft)}
+.what h3 a:hover{border-bottom-color:var(--ink)}
+.what h3 a::after{content:"↗";font-size:.5em;color:var(--ink-3);vertical-align:.55em;margin-left:.35em}
 .where{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+
+.titre{text-decoration:underline;text-decoration-color:var(--line);
+  text-underline-offset:3px;text-decoration-thickness:1px;
+  transition:text-decoration-color .15s,color .15s}
+.titre:hover{text-decoration-color:var(--ink)}
+.titre::after{content:"97";font-size:.55em;vertical-align:.45em;margin-left:.3em;
+  color:var(--ink-3);text-decoration:none;display:inline-block}
+.titre:hover::after{color:var(--ink)}
+.plus{font:inherit;font-size:12px;line-height:1;color:var(--ink-3);background:transparent;
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,color .15s}
+.plus:hover{color:var(--ink);border-color:var(--ink-3)}
+.plus .pm{font-size:13px;line-height:1;width:8px;text-align:center}
+.row.open .plus{color:var(--ink);border-color:var(--ink-3)}
+
+.detail{display:none;margin:12px 0 0;padding-left:13px;border-left:2px solid var(--line)}
+.row.open .detail{display:block}
 .note{margin:0;color:var(--ink-2);font-size:.92rem;max-width:58ch}
+.infos{margin:9px 0 0;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .src{display:inline-block;margin-top:9px;font-size:12px;color:var(--ink-3);
   text-decoration:none;border-bottom:1px solid var(--line)}
 .src:hover{color:var(--ink);border-color:var(--ink)}
+
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;
@@ -133,12 +160,11 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
   .count{padding:16px 18px}
   .count b{font-size:1.7rem}
   .filters .wrap{display:flex;align-items:center;gap:14px}
-  .search{width:230px;margin:0;flex:none}
-  .row{grid-template-columns:96px minmax(0,1fr);gap:12px 24px;padding:24px 0}
+  .search{width:220px;margin:0;flex:none}
+  .row{grid-template-columns:96px minmax(0,1fr);gap:12px 24px;padding-block:24px}
   .when{flex-direction:column;gap:3px;line-height:1.25}
   .when .d{font-size:1.3rem}
   .meta{grid-column:2}
-  .blocks{grid-template-columns:repeat(2,1fr);gap:32px}
 }
 @media (min-width:1024px){
   :root{--gut:40px}
@@ -146,7 +172,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
   .filters{top:64px}
   .head{padding-top:44px}
   h1{font-size:3.2rem}
-  .row{grid-template-columns:112px minmax(0,1fr) 200px;gap:28px;padding:26px 0;align-items:start}
+  .row{grid-template-columns:112px minmax(0,1fr) 200px;gap:28px;padding-block:26px;align-items:start}
   .meta{grid-column:3;flex-direction:column;align-items:flex-start;gap:9px}
   .blocks{grid-template-columns:repeat(3,1fr)}
   .stack li{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:baseline}
@@ -157,10 +183,13 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
   *{transition:none !important;animation:none !important}
 }
 @media print{
-  .topbar,.filters,.back,.src{display:none !important}
+  .topbar,.filters,.back,.plus,.src{display:none !important}
   .view{display:block !important}
+  .detail{display:block !important;border-left:none;padding-left:0}
+  .titre::after{display:none}
+  .row{cursor:auto;break-inside:avoid;margin-inline:0;padding-inline:0}
+  .what h3 a::after{content:""}
   body{background:#fff;font-size:10.5pt}
-  .row{break-inside:avoid}
   .sub{border-top:1px solid #000;margin-top:24pt;padding-top:16pt}
 }
 </style>
@@ -182,6 +211,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
 
   <div class="wrap head">
     <h1><span>Calendrier stratégique</span><em>2026 — 2027</em></h1>
+    <p class="deck">Cliquez sur un salon pour ouvrir sa fiche, ou sur son nom pour aller directement sur le site de l'organisateur.</p>
 
     <div class="counts">
       <div class="count"><b id="c-total">—</b><span class="label">dates arrêtées</span></div>
@@ -205,6 +235,8 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
         <span class="sep" aria-hidden="true"></span>
         <button class="chip ia" data-filter="ia" aria-pressed="false">Volet IA</button>
         <button class="chip" data-filter="maroc" aria-pressed="false">Maroc</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="chip tout" id="toggle-all" type="button">Tout déplier</button>
       </div>
     </div>
   </div>
@@ -213,13 +245,71 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
 
     <section class="quarter">
       <h2>Septembre — décembre 2026</h2>
+      <article class="row" data-sector="securite" data-start="2026-09-02" data-q="security exhibition &amp; conference sydney, australie securite principal salon de surete electronique d'australie, a l'icc sydney. il regroupe videosurveillance, controle d'acces et alarme avec un programme de conferences asial. utile pour observer les gammes asiatiques repackagees pour un marche exigeant en normes.">
+        <div class="when"><span class="d">2—4</span><span class="m">Sept 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://securityexpo.com.au/" target="_blank" rel="noopener">Security Exhibition &amp; Conference</a></h3>
+          <p class="where">Sydney, Australie</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d0"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d0">
+            <p class="note">Principal salon de sûreté électronique d'Australie, à l'ICC Sydney. Il regroupe vidéosurveillance, contrôle d'accès et alarme avec un programme de conférences ASIAL. Utile pour observer les gammes asiatiques repackagées pour un marché exigeant en normes.</p>
+            <p class="infos">Du 2 au 4 septembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://securityexpo.com.au/" target="_blank" rel="noopener">Site officiel — securityexpo.com.au</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="defense" data-start="2026-09-08" data-q="mspo — international defence industry exhibition kielce, pologne defense 34e edition du salon de defense de targi kielce, avec des exposants de 40 pays. forte presence de surveillance perimetrique, capteurs et systemes de commandement transposables a la protection de sites sensibles. point d'entree vers les industriels d'europe centrale cherchant des relais de distribution au maghreb.">
+        <div class="when"><span class="d">8—11</span><span class="m">Sept 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.targikielce.pl/en/mspo" target="_blank" rel="noopener">MSPO — International Defence Industry Exhibition</a></h3>
+          <p class="where">Kielce, Pologne</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d1"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d1">
+            <p class="note">34e édition du salon de défense de Targi Kielce, avec des exposants de 40 pays. Forte présence de surveillance périmétrique, capteurs et systèmes de commandement transposables à la protection de sites sensibles. Point d'entrée vers les industriels d'Europe centrale cherchant des relais de distribution au Maghreb.</p>
+            <p class="infos">Du 8 au 11 septembre 2026 · Défense · date confirmée</p>
+            <a class="src" href="https://www.targikielce.pl/en/mspo" target="_blank" rel="noopener">Site officiel — targikielce.pl</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="securite" data-ia="1" data-start="2026-09-09" data-q="secutech vietnam hanoi, vietnam securite edition vietnamienne du reseau secutech de messe frankfurt, au friendship cultural palace de hanoi. positionnee sur la securite electronique, l'incendie et le batiment intelligent, avec un axe ia, iot et ict affiche par l'organisateur. interet sourcing pour un distributeur cherchant des alternatives de fabrication hors chine continentale.">
+        <div class="when"><span class="d">9—12</span><span class="m">Sept 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://secutechvietnam.tw.messefrankfurt.com/hanoi/en.html" target="_blank" rel="noopener">Secutech Vietnam</a></h3>
+          <p class="where">Hanoï, Vietnam</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d2"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d2">
+            <p class="note">Édition vietnamienne du réseau Secutech de Messe Frankfurt, au Friendship Cultural Palace de Hanoï. Positionnée sur la sécurité électronique, l'incendie et le bâtiment intelligent, avec un axe IA, IoT et ICT affiché par l'organisateur. Intérêt sourcing pour un distributeur cherchant des alternatives de fabrication hors Chine continentale.</p>
+            <p class="infos">Du 9 au 12 septembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://secutechvietnam.tw.messefrankfurt.com/hanoi/en.html" target="_blank" rel="noopener">Site officiel — secutechvietnam.tw.messefrankfurt.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-09-15" data-q="big data &amp; ai paris paris, france technologie salon francais dedie aux donnees et a l'intelligence artificielle, a paris expo porte de versailles. l'organisateur annonce environ 15 000 participants, 200 exposants et 350 conferences et ateliers. utile pour cadrer les offres d'analyse video intelligente et de stockage de donnees aupres d'un ecosysteme francophone accessible depuis le maroc.">
         <div class="when"><span class="d">15—16</span><span class="m">Sept 2026</span></div>
         <div class="what">
-          <h3>Big Data &amp; AI Paris</h3>
+          <h3><a class="titre" href="https://www.bigdataparis.com/" target="_blank" rel="noopener">Big Data &amp; AI Paris</a></h3>
           <p class="where">Paris, France</p>
-          <p class="note">Salon français dédié aux données et à l'intelligence artificielle, à Paris Expo Porte de Versailles. L'organisateur annonce environ 15 000 participants, 200 exposants et 350 conférences et ateliers. Utile pour cadrer les offres d'analyse vidéo intelligente et de stockage de données auprès d'un écosystème francophone accessible depuis le Maroc.</p>
-          <a class="src" href="https://www.bigdataparis.com/" target="_blank" rel="noopener">bigdataparis.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d3"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d3">
+            <p class="note">Salon français dédié aux données et à l'intelligence artificielle, à Paris Expo Porte de Versailles. L'organisateur annonce environ 15 000 participants, 200 exposants et 350 conférences et ateliers. Utile pour cadrer les offres d'analyse vidéo intelligente et de stockage de données auprès d'un écosystème francophone accessible depuis le Maroc.</p>
+            <p class="infos">Du 15 au 16 septembre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.bigdataparis.com/" target="_blank" rel="noopener">Site officiel — bigdataparis.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -230,10 +320,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2026-09-16" data-q="gisec global 2026 dubai, emirats arabes unis securite le plus grand rassemblement cybersecurite du moyen-orient et d’afrique : environ 25 000 professionnels attendus, forte presence des rssi et des agences gouvernementales. nouvelle implantation au dubai exhibition centre, expo city.">
         <div class="when"><span class="d">16—18</span><span class="m">Sept 2026</span></div>
         <div class="what">
-          <h3>GISEC Global 2026</h3>
+          <h3><a class="titre" href="https://gisec.ae/" target="_blank" rel="noopener">GISEC Global 2026</a></h3>
           <p class="where">Dubaï, Émirats arabes unis</p>
-          <p class="note">Le plus grand rassemblement cybersécurité du Moyen-Orient et d’Afrique : environ 25 000 professionnels attendus, forte présence des RSSI et des agences gouvernementales. Nouvelle implantation au Dubai Exhibition Centre, Expo City.</p>
-          <a class="src" href="https://gisec.ae/" target="_blank" rel="noopener">gisec.ae</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d4"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d4">
+            <p class="note">Le plus grand rassemblement cybersécurité du Moyen-Orient et d’Afrique : environ 25 000 professionnels attendus, forte présence des RSSI et des agences gouvernementales. Nouvelle implantation au Dubai Exhibition Centre, Expo City.</p>
+            <p class="infos">16 septembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://gisec.ae/" target="_blank" rel="noopener">Site officiel — gisec.ae</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -244,10 +338,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="defense" data-start="2026-09-16" data-q="africa aerospace and defence (aad) tshwane, afrique du sud defense seul salon africain combinant exposition de defense et meeting aerien, organise sur la base aerienne de waterkloof. l'edition 2024 a compte 259 exposants de 30 pays, 22 970 visiteurs professionnels et 86 delegations officielles. point d'entree vers les donneurs d'ordre surete et defense d'afrique australe pour la surveillance de sites sensibles.">
         <div class="when"><span class="d">16—20</span><span class="m">Sept 2026</span></div>
         <div class="what">
-          <h3>Africa Aerospace and Defence (AAD)</h3>
+          <h3><a class="titre" href="https://www.aadexpo.co.za/" target="_blank" rel="noopener">Africa Aerospace and Defence (AAD)</a></h3>
           <p class="where">Tshwane, Afrique du Sud</p>
-          <p class="note">Seul salon africain combinant exposition de défense et meeting aérien, organisé sur la base aérienne de Waterkloof. L'édition 2024 a compté 259 exposants de 30 pays, 22 970 visiteurs professionnels et 86 délégations officielles. Point d'entrée vers les donneurs d'ordre sûreté et défense d'Afrique australe pour la surveillance de sites sensibles.</p>
-          <a class="src" href="https://www.aadexpo.co.za/" target="_blank" rel="noopener">aadexpo.co.za</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d5"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d5">
+            <p class="note">Seul salon africain combinant exposition de défense et meeting aérien, organisé sur la base aérienne de Waterkloof. L'édition 2024 a compté 259 exposants de 30 pays, 22 970 visiteurs professionnels et 86 délégations officielles. Point d'entrée vers les donneurs d'ordre sûreté et défense d'Afrique australe pour la surveillance de sites sensibles.</p>
+            <p class="infos">Du 16 au 20 septembre 2026 · Défense · date confirmée</p>
+            <a class="src" href="https://www.aadexpo.co.za/" target="_blank" rel="noopener">Site officiel — aadexpo.co.za</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag defense">Défense</span></div>
@@ -258,10 +356,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-09-16" data-q="dcd connect london londres, royaume-uni technologie conference datacenterdynamics consacree a la construction et a l'exploitation des centres de donnees, avec un axe marque sur l'infrastructure destinee a l'ia. format conference et networking oriente operateurs, investisseurs et fournisseurs d'infrastructure. pertinent pour identifier des fournisseurs d'energie, de refroidissement et de cablage pour les projets datacenter au maroc.">
         <div class="when"><span class="d">16—17</span><span class="m">Sept 2026</span></div>
         <div class="what">
-          <h3>DCD Connect London</h3>
+          <h3><a class="titre" href="https://www.datacenterdynamics.com/en/dcd-connect-live/" target="_blank" rel="noopener">DCD Connect London</a></h3>
           <p class="where">Londres, Royaume-Uni</p>
-          <p class="note">Conférence DatacenterDynamics consacrée à la construction et à l'exploitation des centres de données, avec un axe marqué sur l'infrastructure destinée à l'IA. Format conférence et networking orienté opérateurs, investisseurs et fournisseurs d'infrastructure. Pertinent pour identifier des fournisseurs d'énergie, de refroidissement et de câblage pour les projets datacenter au Maroc.</p>
-          <a class="src" href="https://www.datacenterdynamics.com/en/dcd-connect-live/" target="_blank" rel="noopener">datacenterdynamics.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d6"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d6">
+            <p class="note">Conférence DatacenterDynamics consacrée à la construction et à l'exploitation des centres de données, avec un axe marqué sur l'infrastructure destinée à l'IA. Format conférence et networking orienté opérateurs, investisseurs et fournisseurs d'infrastructure. Pertinent pour identifier des fournisseurs d'énergie, de refroidissement et de câblage pour les projets datacenter au Maroc.</p>
+            <p class="infos">Du 16 au 17 septembre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.datacenterdynamics.com/en/dcd-connect-live/" target="_blank" rel="noopener">Site officiel — datacenterdynamics.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -272,10 +374,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2026-09-22" data-q="security essen essen, allemagne securite salon biennal allemand de reference pour la securite electronique et mecanique : videosurveillance, controle d'acces, detection d'intrusion, protection perimetrique. l'edition 2026 introduit un pole dedie a l'intelligence artificielle, aux drones et a la robotique, et reste le meilleur point de sourcing europeen pour un distributeur marocain cherchant des marques et des contrats de distribution. l'organisateur annonce environ 500 exposants de 40 nations ; l'edition 2024 avait reuni plus de 20 000 visiteurs de 36 pays.">
         <div class="when"><span class="d">22—25</span><span class="m">Sept 2026</span></div>
         <div class="what">
-          <h3>Security Essen</h3>
+          <h3><a class="titre" href="https://www.security-essen.de/" target="_blank" rel="noopener">Security Essen</a></h3>
           <p class="where">Essen, Allemagne</p>
-          <p class="note">Salon biennal allemand de référence pour la sécurité électronique et mécanique : vidéosurveillance, contrôle d'accès, détection d'intrusion, protection périmétrique. L'édition 2026 introduit un pôle dédié à l'intelligence artificielle, aux drones et à la robotique, et reste le meilleur point de sourcing européen pour un distributeur marocain cherchant des marques et des contrats de distribution. L'organisateur annonce environ 500 exposants de 40 nations ; l'édition 2024 avait réuni plus de 20 000 visiteurs de 36 pays.</p>
-          <a class="src" href="https://www.security-essen.de/" target="_blank" rel="noopener">security-essen.de</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d7"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d7">
+            <p class="note">Salon biennal allemand de référence pour la sécurité électronique et mécanique : vidéosurveillance, contrôle d'accès, détection d'intrusion, protection périmétrique. L'édition 2026 introduit un pôle dédié à l'intelligence artificielle, aux drones et à la robotique, et reste le meilleur point de sourcing européen pour un distributeur marocain cherchant des marques et des contrats de distribution. L'organisateur annonce environ 500 exposants de 40 nations ; l'édition 2024 avait réuni plus de 20 000 visiteurs de 36 pays.</p>
+            <p class="infos">Du 22 au 25 septembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.security-essen.de/" target="_blank" rel="noopener">Site officiel — security-essen.de</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -286,10 +392,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="smart" data-start="2026-09-22" data-q="big 5 construct nigeria lagos, nigeria smart city salon batiment et construction au landmark centre, avec un volet digital construction et 26 sessions certifiees cpd. l'organisateur annonce plus de 150 exposants de 19 pays et plus de 10 000 visiteurs. utile pour capter les projets immobiliers et industriels nigerians en amont, au stade de la prescription des systemes de securite.">
         <div class="when"><span class="d">22—24</span><span class="m">Sept 2026</span></div>
         <div class="what">
-          <h3>Big 5 Construct Nigeria</h3>
+          <h3><a class="titre" href="https://www.big5constructnigeria.com/" target="_blank" rel="noopener">Big 5 Construct Nigeria</a></h3>
           <p class="where">Lagos, Nigeria</p>
-          <p class="note">Salon bâtiment et construction au Landmark Centre, avec un volet Digital Construction et 26 sessions certifiées CPD. L'organisateur annonce plus de 150 exposants de 19 pays et plus de 10 000 visiteurs. Utile pour capter les projets immobiliers et industriels nigérians en amont, au stade de la prescription des systèmes de sécurité.</p>
-          <a class="src" href="https://www.big5constructnigeria.com/" target="_blank" rel="noopener">big5constructnigeria.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d8"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d8">
+            <p class="note">Salon bâtiment et construction au Landmark Centre, avec un volet Digital Construction et 26 sessions certifiées CPD. L'organisateur annonce plus de 150 exposants de 19 pays et plus de 10 000 visiteurs. Utile pour capter les projets immobiliers et industriels nigérians en amont, au stade de la prescription des systèmes de sécurité.</p>
+            <p class="infos">Du 22 au 24 septembre 2026 · Smart city · date confirmée</p>
+            <a class="src" href="https://www.big5constructnigeria.com/" target="_blank" rel="noopener">Site officiel — big5constructnigeria.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag smart">Smart city</span></div>
@@ -297,13 +407,53 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="securite" data-start="2026-09-28" data-q="fire india new delhi, inde securite 20e conference et exposition fire india, organisee par l'institution of fire engineers au centre yashobhoomi iicc de dwarka. salon de reference sur la detection incendie, l'extinction et les equipements de lutte. complementaire d'une offre videosurveillance pour adresser les appels d'offres de securite globale au maroc.">
+        <div class="when"><span class="d">28—30</span><span class="m">Sept 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.fireindia.net/" target="_blank" rel="noopener">Fire India</a></h3>
+          <p class="where">New Delhi, Inde</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d9"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d9">
+            <p class="note">20e conférence et exposition Fire India, organisée par l'Institution of Fire Engineers au centre Yashobhoomi IICC de Dwarka. Salon de référence sur la détection incendie, l'extinction et les équipements de lutte. Complémentaire d'une offre vidéosurveillance pour adresser les appels d'offres de sécurité globale au Maroc.</p>
+            <p class="infos">Du 28 au 30 septembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.fireindia.net/" target="_blank" rel="noopener">Site officiel — fireindia.net</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="securite" data-start="2026-09-29" data-q="international security expo londres, royaume-uni securite salon britannique oriente securite physique des sites sensibles et des infrastructures critiques : controle d'acces, protection perimetrique, detection, lutte anti-drone, co-localise avec l'international cyber expo a olympia london. interet pour un integrateur marocain travaillant sur ports, aeroports, banques et sites industriels, ou les cahiers des charges se rapprochent des standards britanniques. l'organisateur annonce plus de 10 000 professionnels attendus, issus de plus de 100 pays.">
         <div class="when"><span class="d">29—30</span><span class="m">Sept 2026</span></div>
         <div class="what">
-          <h3>International Security Expo</h3>
+          <h3><a class="titre" href="https://www.internationalsecurityexpo.com/" target="_blank" rel="noopener">International Security Expo</a></h3>
           <p class="where">Londres, Royaume-Uni</p>
-          <p class="note">Salon britannique orienté sécurité physique des sites sensibles et des infrastructures critiques : contrôle d'accès, protection périmétrique, détection, lutte anti-drone, co-localisé avec l'International Cyber Expo à Olympia London. Intérêt pour un intégrateur marocain travaillant sur ports, aéroports, banques et sites industriels, où les cahiers des charges se rapprochent des standards britanniques. L'organisateur annonce plus de 10 000 professionnels attendus, issus de plus de 100 pays.</p>
-          <a class="src" href="https://www.internationalsecurityexpo.com/" target="_blank" rel="noopener">internationalsecurityexpo.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d10"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d10">
+            <p class="note">Salon britannique orienté sécurité physique des sites sensibles et des infrastructures critiques : contrôle d'accès, protection périmétrique, détection, lutte anti-drone, co-localisé avec l'International Cyber Expo à Olympia London. Intérêt pour un intégrateur marocain travaillant sur ports, aéroports, banques et sites industriels, où les cahiers des charges se rapprochent des standards britanniques. L'organisateur annonce plus de 10 000 professionnels attendus, issus de plus de 100 pays.</p>
+            <p class="infos">Du 29 au 30 septembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.internationalsecurityexpo.com/" target="_blank" rel="noopener">Site officiel — internationalsecurityexpo.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="securite" data-start="2026-09-29" data-q="intersec saudi arabia riyad, arabie saoudite securite 8e edition du volet saoudien d'intersec, annoncee avec plus de 430 exposants de 40 pays et environ 23 000 visiteurs professionnels. cinq secteurs couverts : surete commerciale et perimetrique, securite interieure et police, cybersecurite, incendie et secours, sante-securite au travail. marche du golfe accessible, avec un calendrier decale par rapport a intersec dubai.">
+        <div class="when"><span class="d">29—1</span><span class="m">Sept 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://intersec-saudiarabia.ksa.messefrankfurt.com/ksa/en.html" target="_blank" rel="noopener">Intersec Saudi Arabia</a></h3>
+          <p class="where">Riyad, Arabie saoudite</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d11"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d11">
+            <p class="note">8e édition du volet saoudien d'Intersec, annoncée avec plus de 430 exposants de 40 pays et environ 23 000 visiteurs professionnels. Cinq secteurs couverts : sûreté commerciale et périmétrique, sécurité intérieure et police, cybersécurité, incendie et secours, santé-sécurité au travail. Marché du Golfe accessible, avec un calendrier décalé par rapport à Intersec Dubaï.</p>
+            <p class="infos">Du 29 septembre au 1 octobre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://intersec-saudiarabia.ksa.messefrankfurt.com/ksa/en.html" target="_blank" rel="noopener">Site officiel — intersec-saudiarabia.ksa.messefrankfurt.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -314,10 +464,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2026-10-06" data-q="preventica lyon lyon, france securite congres-salon francophone d'eurexpo lyon consacre a la sante, la securite et la qualite de vie au travail ; le volet surete-securite electronique y est secondaire par rapport aux salons specialises. son interet pour integr-it tient au reseau de prescripteurs francophones et a la veille reglementaire largement transposable au maroc. l'organisateur annonce 550 exposants, 180 conferences et 15 000 participants attendus.">
         <div class="when"><span class="d">6—8</span><span class="m">Oct 2026</span></div>
         <div class="what">
-          <h3>Préventica Lyon</h3>
+          <h3><a class="titre" href="https://www.preventica.com/salon/lyon-2026" target="_blank" rel="noopener">Préventica Lyon</a></h3>
           <p class="where">Lyon, France</p>
-          <p class="note">Congrès-salon francophone d'Eurexpo Lyon consacré à la santé, la sécurité et la qualité de vie au travail ; le volet sûreté-sécurité électronique y est secondaire par rapport aux salons spécialisés. Son intérêt pour Integr-IT tient au réseau de prescripteurs francophones et à la veille réglementaire largement transposable au Maroc. L'organisateur annonce 550 exposants, 180 conférences et 15 000 participants attendus.</p>
-          <a class="src" href="https://www.preventica.com/salon/lyon-2026" target="_blank" rel="noopener">preventica.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d12"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d12">
+            <p class="note">Congrès-salon francophone d'Eurexpo Lyon consacré à la santé, la sécurité et la qualité de vie au travail ; le volet sûreté-sécurité électronique y est secondaire par rapport aux salons spécialisés. Son intérêt pour Integr-IT tient au réseau de prescripteurs francophones et à la veille réglementaire largement transposable au Maroc. L'organisateur annonce 550 exposants, 180 conférences et 15 000 participants attendus.</p>
+            <p class="infos">Du 6 au 8 octobre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.preventica.com/salon/lyon-2026" target="_blank" rel="noopener">Site officiel — preventica.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -328,10 +482,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-10-06" data-q="canalys forums emea barcelone, espagne technologie forum du cabinet canalys reserve aux dirigeants du canal de distribution it : constructeurs, distributeurs et integrateurs. la 19e edition est annoncee par la presse specialisee au w barcelona, mais la page evenements officielle affiche encore le calendrier 2025 : dates a reverifier avant engagement. interet direct pour negocier des contrats de distribution et suivre les strategies partenaires des constructeurs.">
         <div class="when"><span class="d">6—8</span><span class="m">Oct 2026</span></div>
         <div class="what">
-          <h3>Canalys Forums EMEA</h3>
+          <h3><a class="titre" href="https://canalys.com/events" target="_blank" rel="noopener">Canalys Forums EMEA</a></h3>
           <p class="where">Barcelone, Espagne</p>
-          <p class="note">Forum du cabinet Canalys réservé aux dirigeants du canal de distribution IT : constructeurs, distributeurs et intégrateurs. La 19e édition est annoncée par la presse spécialisée au W Barcelona, mais la page événements officielle affiche encore le calendrier 2025 : dates à revérifier avant engagement. Intérêt direct pour négocier des contrats de distribution et suivre les stratégies partenaires des constructeurs.</p>
-          <a class="src" href="https://canalys.com/events" target="_blank" rel="noopener">canalys.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d13"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d13">
+            <p class="note">Forum du cabinet Canalys réservé aux dirigeants du canal de distribution IT : constructeurs, distributeurs et intégrateurs. La 19e édition est annoncée par la presse spécialisée au W Barcelona, mais la page événements officielle affiche encore le calendrier 2025 : dates à revérifier avant engagement. Intérêt direct pour négocier des contrats de distribution et suivre les stratégies partenaires des constructeurs.</p>
+            <p class="infos">Du 6 au 8 octobre 2026 · Technologie · dates à verrouiller</p>
+            <a class="src" href="https://canalys.com/events" target="_blank" rel="noopener">Site officiel — canalys.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -342,10 +500,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="defense" data-ia="1" data-maroc="1" data-start="2026-10-07" data-q="marrakech air show 2026 marrakech, maroc defense 8&lt;sup&gt;e&lt;/sup&gt; edition du principal salon aeronautique, spatial et defense du continent, sur la base aerienne militaire. edition centree sur la souverainete industrielle, les systemes de defense et l’ia appliquee. rendez-vous biennal : la prochaine occasion tombe en 2028.">
         <div class="when"><span class="d">7—10</span><span class="m">Oct 2026</span></div>
         <div class="what">
-          <h3>Marrakech Air Show 2026</h3>
+          <h3><a class="titre" href="https://marrakechairshow2026.com/" target="_blank" rel="noopener">Marrakech Air Show 2026</a></h3>
           <p class="where">Marrakech, Maroc</p>
-          <p class="note">8<sup>e</sup> édition du principal salon aéronautique, spatial et défense du continent, sur la base aérienne militaire. Édition centrée sur la souveraineté industrielle, les systèmes de défense et l’IA appliquée. Rendez-vous biennal : la prochaine occasion tombe en 2028.</p>
-          <a class="src" href="https://marrakechairshow2026.com/" target="_blank" rel="noopener">marrakechairshow2026.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d14"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d14">
+            <p class="note">8<sup>e</sup> édition du principal salon aéronautique, spatial et défense du continent, sur la base aérienne militaire. Édition centrée sur la souveraineté industrielle, les systèmes de défense et l’IA appliquée. Rendez-vous biennal : la prochaine occasion tombe en 2028.</p>
+            <p class="infos">7 octobre 2026 · Défense · date confirmée</p>
+            <a class="src" href="https://marrakechairshow2026.com/" target="_blank" rel="noopener">Site officiel — marrakechairshow2026.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag defense">Défense</span><span class="tag ia">IA</span></div>
@@ -356,10 +518,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2026-10-07" data-q="isaf international istanbul, turquie securite 30e edition du salon turc isaf, a l'istanbul expo center, qui regroupe securite electronique, securite nationale, cybersecurite, batiments intelligents, incendie et sante-securite au travail. c'est le rendez-vous le plus pertinent pour sourcer des fabricants turcs et asiatiques a prix competitifs, avec une logistique courte et des accords de distribution accessibles a une pme. l'organisateur annoncait pour 2025 plus de 1 000 marques, des exposants de plus de 35 pays et plus de 30 000 visiteurs.">
         <div class="when"><span class="d">7—10</span><span class="m">Oct 2026</span></div>
         <div class="what">
-          <h3>ISAF International</h3>
+          <h3><a class="titre" href="https://www.isaffuari.com/en/" target="_blank" rel="noopener">ISAF International</a></h3>
           <p class="where">Istanbul, Turquie</p>
-          <p class="note">30e édition du salon turc ISAF, à l'Istanbul Expo Center, qui regroupe sécurité électronique, sécurité nationale, cybersécurité, bâtiments intelligents, incendie et santé-sécurité au travail. C'est le rendez-vous le plus pertinent pour sourcer des fabricants turcs et asiatiques à prix compétitifs, avec une logistique courte et des accords de distribution accessibles à une PME. L'organisateur annonçait pour 2025 plus de 1 000 marques, des exposants de plus de 35 pays et plus de 30 000 visiteurs.</p>
-          <a class="src" href="https://www.isaffuari.com/en/" target="_blank" rel="noopener">isaffuari.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d15"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d15">
+            <p class="note">30e édition du salon turc ISAF, à l'Istanbul Expo Center, qui regroupe sécurité électronique, sécurité nationale, cybersécurité, bâtiments intelligents, incendie et santé-sécurité au travail. C'est le rendez-vous le plus pertinent pour sourcer des fabricants turcs et asiatiques à prix compétitifs, avec une logistique courte et des accords de distribution accessibles à une PME. L'organisateur annonçait pour 2025 plus de 1 000 marques, des exposants de plus de 35 pays et plus de 30 000 visiteurs.</p>
+            <p class="infos">Du 7 au 10 octobre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.isaffuari.com/en/" target="_blank" rel="noopener">Site officiel — isaffuari.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -370,10 +536,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2026-10-12" data-q="firex egypt le caire, egypte securite salon nord-africain de la securite incendie et de la protection des batiments, a l'egypt international exhibition center, co-localise avec egypt energy. il rassemble les acteurs de la detection, de l'extinction et de la conformite incendie de la region. pertinent pour completer l'offre sur la partie detection incendie et son interfacage avec la videosurveillance.">
         <div class="when"><span class="d">12—14</span><span class="m">Oct 2026</span></div>
         <div class="what">
-          <h3>FIREX Egypt</h3>
+          <h3><a class="titre" href="https://www.firexegypt.com/" target="_blank" rel="noopener">FIREX Egypt</a></h3>
           <p class="where">Le Caire, Égypte</p>
-          <p class="note">Salon nord-africain de la sécurité incendie et de la protection des bâtiments, à l'Egypt International Exhibition Center, co-localisé avec Egypt Energy. Il rassemble les acteurs de la détection, de l'extinction et de la conformité incendie de la région. Pertinent pour compléter l'offre sur la partie détection incendie et son interfaçage avec la vidéosurveillance.</p>
-          <a class="src" href="https://www.firexegypt.com/" target="_blank" rel="noopener">firexegypt.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d16"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d16">
+            <p class="note">Salon nord-africain de la sécurité incendie et de la protection des bâtiments, à l'Egypt International Exhibition Center, co-localisé avec Egypt Energy. Il rassemble les acteurs de la détection, de l'extinction et de la conformité incendie de la région. Pertinent pour compléter l'offre sur la partie détection incendie et son interfaçage avec la vidéosurveillance.</p>
+            <p class="infos">Du 12 au 14 octobre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.firexegypt.com/" target="_blank" rel="noopener">Site officiel — firexegypt.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -381,13 +551,35 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="defense" data-start="2026-10-12" data-q="ausa annual meeting washington, etats-unis defense rendez-vous annuel de l'association of the united states army, au walter e. washington convention center. vitrine des technologies de surveillance, de detection et de protection de bases employees par l'armee de terre americaine. pertinent pour la veille technologique et les contacts avec les integrateurs de securite de sites militaires.">
+        <div class="when"><span class="d">12—14</span><span class="m">Oct 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.ausa.org/meet" target="_blank" rel="noopener">AUSA Annual Meeting</a></h3>
+          <p class="where">Washington, États-Unis</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d17"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d17">
+            <p class="note">Rendez-vous annuel de l'Association of the United States Army, au Walter E. Washington Convention Center. Vitrine des technologies de surveillance, de détection et de protection de bases employées par l'armée de terre américaine. Pertinent pour la veille technologique et les contacts avec les intégrateurs de sécurité de sites militaires.</p>
+            <p class="infos">Du 12 au 14 octobre 2026 · Défense · date confirmée</p>
+            <a class="src" href="https://www.ausa.org/meet" target="_blank" rel="noopener">Site officiel — ausa.org</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="securite" data-start="2026-10-20" data-q="skydd stockholm, suede securite principal salon nordique de la protection et de la securite, a stockholmsmassan : securite electronique, cybersecurite, securite incendie, secours et protection individuelle. utile pour reperer les marques scandinaves de controle d'acces et de video, positionnees sur le segment premium, et comprendre leurs politiques de distribution export. l'edition 2024 avait reuni 220 exposants et 10 395 visiteurs.">
         <div class="when"><span class="d">20—22</span><span class="m">Oct 2026</span></div>
         <div class="what">
-          <h3>SKYDD</h3>
+          <h3><a class="titre" href="https://skydd.net/" target="_blank" rel="noopener">SKYDD</a></h3>
           <p class="where">Stockholm, Suède</p>
-          <p class="note">Principal salon nordique de la protection et de la sécurité, à Stockholmsmässan : sécurité électronique, cybersécurité, sécurité incendie, secours et protection individuelle. Utile pour repérer les marques scandinaves de contrôle d'accès et de vidéo, positionnées sur le segment premium, et comprendre leurs politiques de distribution export. L'édition 2024 avait réuni 220 exposants et 10 395 visiteurs.</p>
-          <a class="src" href="https://skydd.net/" target="_blank" rel="noopener">skydd.net</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d18"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d18">
+            <p class="note">Principal salon nordique de la protection et de la sécurité, à Stockholmsmässan : sécurité électronique, cybersécurité, sécurité incendie, secours et protection individuelle. Utile pour repérer les marques scandinaves de contrôle d'accès et de vidéo, positionnées sur le segment premium, et comprendre leurs politiques de distribution export. L'édition 2024 avait réuni 220 exposants et 10 395 visiteurs.</p>
+            <p class="infos">Du 20 au 22 octobre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://skydd.net/" target="_blank" rel="noopener">Site officiel — skydd.net</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -398,10 +590,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-start="2026-10-27" data-q="it-sa expo&amp;congress nuremberg, allemagne technologie principal salon europeen de la securite informatique, organise au parc des expositions de nuremberg depuis 2009. le plateau d'exposition est majoritairement germanophone et couvre securite reseau, gestion des acces et conformite. bon terrain de sourcing pour completer une offre cybersecurite adossee aux solutions de videosurveillance et de controle d'acces.">
         <div class="when"><span class="d">27—29</span><span class="m">Oct 2026</span></div>
         <div class="what">
-          <h3>it-sa Expo&amp;Congress</h3>
+          <h3><a class="titre" href="https://www.itsa365.de/en/it-sa-expo-congress" target="_blank" rel="noopener">it-sa Expo&amp;Congress</a></h3>
           <p class="where">Nuremberg, Allemagne</p>
-          <p class="note">Principal salon européen de la sécurité informatique, organisé au parc des expositions de Nuremberg depuis 2009. Le plateau d'exposition est majoritairement germanophone et couvre sécurité réseau, gestion des accès et conformité. Bon terrain de sourcing pour compléter une offre cybersécurité adossée aux solutions de vidéosurveillance et de contrôle d'accès.</p>
-          <a class="src" href="https://www.itsa365.de/en/it-sa-expo-congress" target="_blank" rel="noopener">itsa365.de</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d19"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d19">
+            <p class="note">Principal salon européen de la sécurité informatique, organisé au parc des expositions de Nuremberg depuis 2009. Le plateau d'exposition est majoritairement germanophone et couvre sécurité réseau, gestion des accès et conformité. Bon terrain de sourcing pour compléter une offre cybersécurité adossée aux solutions de vidéosurveillance et de contrôle d'accès.</p>
+            <p class="infos">Du 27 au 29 octobre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.itsa365.de/en/it-sa-expo-congress" target="_blank" rel="noopener">Site officiel — itsa365.de</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span></div>
@@ -412,10 +608,50 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2026-11-03" data-q="expoprotection paris, france securite salon francais de la prevention et de la gestion des risques a 360°, paris porte de versailles, dont la filiere surete-securite couvre explicitement la videosurveillance et le big data / ia appliques a la surete. c'est le rendez-vous francophone le plus accessible pour un integrateur-distributeur marocain : fabricants, integrateurs et distributeurs francais y sont concentres. l'organisateur annonce 17 700 visites et 660 exposants, dont 55 % d'internationaux.">
         <div class="when"><span class="d">3—5</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Expoprotection</h3>
+          <h3><a class="titre" href="https://www.expoprotection.com/" target="_blank" rel="noopener">Expoprotection</a></h3>
           <p class="where">Paris, France</p>
-          <p class="note">Salon français de la prévention et de la gestion des risques à 360°, Paris Porte de Versailles, dont la filière sûreté-sécurité couvre explicitement la vidéosurveillance et le big data / IA appliqués à la sûreté. C'est le rendez-vous francophone le plus accessible pour un intégrateur-distributeur marocain : fabricants, intégrateurs et distributeurs français y sont concentrés. L'organisateur annonce 17 700 visites et 660 exposants, dont 55 % d'internationaux.</p>
-          <a class="src" href="https://www.expoprotection.com/" target="_blank" rel="noopener">expoprotection.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d20"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d20">
+            <p class="note">Salon français de la prévention et de la gestion des risques à 360°, Paris Porte de Versailles, dont la filière sûreté-sécurité couvre explicitement la vidéosurveillance et le big data / IA appliqués à la sûreté. C'est le rendez-vous francophone le plus accessible pour un intégrateur-distributeur marocain : fabricants, intégrateurs et distributeurs français y sont concentrés. L'organisateur annonce 17 700 visites et 660 exposants, dont 55 % d'internationaux.</p>
+            <p class="infos">Du 3 au 5 novembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.expoprotection.com/" target="_blank" rel="noopener">Site officiel — expoprotection.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="securite" data-ia="1" data-start="2026-11-03" data-q="isc east new york, etats-unis securite edition cote est du reseau isc, au javits center, avec le programme de formation sia education@isc sur les trois jours. format plus resserre qu'isc west, centre sur la video, le controle d'acces et la convergence surete physique-cyber. bon terrain pour rencontrer des editeurs de vms et de plateformes de gestion d'acces.">
+        <div class="when"><span class="d">3—5</span><span class="m">Nov 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.discoverisc.com/east/en-us.html" target="_blank" rel="noopener">ISC East</a></h3>
+          <p class="where">New York, États-Unis</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d21"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d21">
+            <p class="note">Édition côte Est du réseau ISC, au Javits Center, avec le programme de formation SIA Education@ISC sur les trois jours. Format plus resserré qu'ISC West, centré sur la vidéo, le contrôle d'accès et la convergence sûreté physique-cyber. Bon terrain pour rencontrer des éditeurs de VMS et de plateformes de gestion d'accès.</p>
+            <p class="infos">Du 3 au 5 novembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.discoverisc.com/east/en-us.html" target="_blank" rel="noopener">Site officiel — discoverisc.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="securite" data-ia="1" data-start="2026-11-03" data-q="security china pekin, chine securite 18e edition du salon chinois des produits de securite publique, au china international exhibition center de shunyi. l'organisateur annonce plus de 700 exposants, plus de 80 000 visiteurs et 76 000 m² repartis en six pavillons thematiques. salon de sourcing direct aupres des fabricants chinois de cameras, nvr et controle d'acces.">
+        <div class="when"><span class="d">3—6</span><span class="m">Nov 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://en.securitychina.com.cn/Home" target="_blank" rel="noopener">Security China</a></h3>
+          <p class="where">Pékin, Chine</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d22"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d22">
+            <p class="note">18e édition du salon chinois des produits de sécurité publique, au China International Exhibition Center de Shunyi. L'organisateur annonce plus de 700 exposants, plus de 80 000 visiteurs et 76 000 m² répartis en six pavillons thématiques. Salon de sourcing direct auprès des fabricants chinois de caméras, NVR et contrôle d'accès.</p>
+            <p class="infos">Du 3 au 6 novembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://en.securitychina.com.cn/Home" target="_blank" rel="noopener">Site officiel — en.securitychina.com.cn</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -426,10 +662,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-11-08" data-q="cairo ict le caire, egypte technologie 30e edition, placee sous le theme ai in action avec 12 filieres sectorielles. l'edition precedente a reuni plus de 160 000 visiteurs et plus de 500 exposants, ce qui en fait le plus gros rendez-vous tic d'afrique du nord. interet direct pour le sourcing de fournisseurs asiatiques et regionaux en videosurveillance ip et infrastructure reseau.">
         <div class="when"><span class="d">8—11</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Cairo ICT</h3>
+          <h3><a class="titre" href="https://cairoict.com/" target="_blank" rel="noopener">Cairo ICT</a></h3>
           <p class="where">Le Caire, Égypte</p>
-          <p class="note">30e édition, placée sous le thème AI in Action avec 12 filières sectorielles. L'édition précédente a réuni plus de 160 000 visiteurs et plus de 500 exposants, ce qui en fait le plus gros rendez-vous TIC d'Afrique du Nord. Intérêt direct pour le sourcing de fournisseurs asiatiques et régionaux en vidéosurveillance IP et infrastructure réseau.</p>
-          <a class="src" href="https://cairoict.com/" target="_blank" rel="noopener">cairoict.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d23"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d23">
+            <p class="note">30e édition, placée sous le thème AI in Action avec 12 filières sectorielles. L'édition précédente a réuni plus de 160 000 visiteurs et plus de 500 exposants, ce qui en fait le plus gros rendez-vous TIC d'Afrique du Nord. Intérêt direct pour le sourcing de fournisseurs asiatiques et régionaux en vidéosurveillance IP et infrastructure réseau.</p>
+            <p class="infos">Du 8 au 11 novembre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://cairoict.com/" target="_blank" rel="noopener">Site officiel — cairoict.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -440,10 +680,32 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-maroc="1" data-start="2026-11-10" data-q="preventica maroc casablanca, maroc securite salon et congres de la maitrise des risques a la foire internationale de casablanca, avec plus de 80 conferences et ateliers annonces. l'edition 2025 avait reuni environ 200 exposants ; la programmation 2026 integre explicitement la cybersecurite parmi les risques traites. rendez-vous domestique le plus direct pour rencontrer responsables hse, directeurs de site et prescripteurs marocains.">
         <div class="when"><span class="d">10—12</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Préventica Maroc</h3>
+          <h3><a class="titre" href="https://www.preventica.ma/" target="_blank" rel="noopener">Préventica Maroc</a></h3>
           <p class="where">Casablanca, Maroc</p>
-          <p class="note">Salon et congrès de la maîtrise des risques à la Foire Internationale de Casablanca, avec plus de 80 conférences et ateliers annoncés. L'édition 2025 avait réuni environ 200 exposants ; la programmation 2026 intègre explicitement la cybersécurité parmi les risques traités. Rendez-vous domestique le plus direct pour rencontrer responsables HSE, directeurs de site et prescripteurs marocains.</p>
-          <a class="src" href="https://www.preventica.ma/" target="_blank" rel="noopener">preventica.ma</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d24"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d24">
+            <p class="note">Salon et congrès de la maîtrise des risques à la Foire Internationale de Casablanca, avec plus de 80 conférences et ateliers annoncés. L'édition 2025 avait réuni environ 200 exposants ; la programmation 2026 intègre explicitement la cybersécurité parmi les risques traités. Rendez-vous domestique le plus direct pour rencontrer responsables HSE, directeurs de site et prescripteurs marocains.</p>
+            <p class="infos">Du 10 au 12 novembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.preventica.ma/" target="_blank" rel="noopener">Site officiel — preventica.ma</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="securite" data-start="2026-11-10" data-q="safety &amp; security asia singapour, singapour securite serie de cinq salons co-localises au sands expo &amp; convention centre : securite, incendie, sante-securite, secours et integration audiovisuelle. l'organisateur annonce plus de 13 000 visiteurs et plus de 475 fournisseurs. le volet pro integration permet d'elargir l'offre au-dela de la video de securite.">
+        <div class="when"><span class="d">10—12</span><span class="m">Nov 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.safetysecurityasia.com/" target="_blank" rel="noopener">Safety &amp; Security Asia</a></h3>
+          <p class="where">Singapour, Singapour</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d25"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d25">
+            <p class="note">Série de cinq salons co-localisés au Sands Expo & Convention Centre : sécurité, incendie, santé-sécurité, secours et intégration audiovisuelle. L'organisateur annonce plus de 13 000 visiteurs et plus de 475 fournisseurs. Le volet Pro Integration permet d'élargir l'offre au-delà de la vidéo de sécurité.</p>
+            <p class="infos">Du 10 au 12 novembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.safetysecurityasia.com/" target="_blank" rel="noopener">Site officiel — safetysecurityasia.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -454,10 +716,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2026-11-16" data-q="cyber africa forum cotonou, benin securite 6&lt;sup&gt;e&lt;/sup&gt; edition, theme « construire la confiance numerique de demain ». format decideurs : ministres du numerique, dsi et rssi d’afrique de l’ouest et centrale. point d’entree le plus direct vers les donneurs d’ordre publics de la zone francophone.">
         <div class="when"><span class="d">16—17</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Cyber Africa Forum</h3>
+          <h3><a class="titre" href="https://cyberafricaforum.com/" target="_blank" rel="noopener">Cyber Africa Forum</a></h3>
           <p class="where">Cotonou, Bénin</p>
-          <p class="note">6<sup>e</sup> édition, thème « Construire la confiance numérique de demain ». Format décideurs : ministres du numérique, DSI et RSSI d’Afrique de l’Ouest et centrale. Point d’entrée le plus direct vers les donneurs d’ordre publics de la zone francophone.</p>
-          <a class="src" href="https://cyberafricaforum.com/" target="_blank" rel="noopener">cyberafricaforum.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d26"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d26">
+            <p class="note">6<sup>e</sup> édition, thème « Construire la confiance numérique de demain ». Format décideurs : ministres du numérique, DSI et RSSI d’Afrique de l’Ouest et centrale. Point d’entrée le plus direct vers les donneurs d’ordre publics de la zone francophone.</p>
+            <p class="infos">16 novembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://cyberafricaforum.com/" target="_blank" rel="noopener">Site officiel — cyberafricaforum.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -468,10 +734,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2026-11-17" data-q="milipol forum paris, france securite matinee de prefiguration organisee un an jour pour jour avant milipol paris 2027. format resserre, utile pour arbitrer une presence exposant sur 2027 et rencontrer les organisateurs avant l’ouverture des reservations de stand.">
         <div class="when"><span class="d">17</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Milipol Forum</h3>
+          <h3><a class="titre" href="https://www.milipol.com/fr-FR/" target="_blank" rel="noopener">Milipol Forum</a></h3>
           <p class="where">Paris, France</p>
-          <p class="note">Matinée de préfiguration organisée un an jour pour jour avant Milipol Paris 2027. Format resserré, utile pour arbitrer une présence exposant sur 2027 et rencontrer les organisateurs avant l’ouverture des réservations de stand.</p>
-          <a class="src" href="https://www.milipol.com/fr-FR/" target="_blank" rel="noopener">milipol.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d27"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d27">
+            <p class="note">Matinée de préfiguration organisée un an jour pour jour avant Milipol Paris 2027. Format resserré, utile pour arbitrer une présence exposant sur 2027 et rencontrer les organisateurs avant l’ouverture des réservations de stand.</p>
+            <p class="infos">17 novembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.milipol.com/fr-FR/" target="_blank" rel="noopener">Site officiel — milipol.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -482,10 +752,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-11-17" data-q="africa tech festival le cap, afrique du sud technologie principal rassemblement telecom et numerique du continent, au cape town international convention centre. le programme 2026 est structure autour de six piliers dont un consacre a l'ia et a son impact economique. utile pour la veille sur les infrastructures reseau, cloud et edge qui conditionnent les deploiements de videosurveillance a grande echelle.">
         <div class="when"><span class="d">17—19</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Africa Tech Festival</h3>
+          <h3><a class="titre" href="https://africatechfestival.com/" target="_blank" rel="noopener">Africa Tech Festival</a></h3>
           <p class="where">Le Cap, Afrique du Sud</p>
-          <p class="note">Principal rassemblement télécom et numérique du continent, au Cape Town International Convention Centre. Le programme 2026 est structuré autour de six piliers dont un consacré à l'IA et à son impact économique. Utile pour la veille sur les infrastructures réseau, cloud et edge qui conditionnent les déploiements de vidéosurveillance à grande échelle.</p>
-          <a class="src" href="https://africatechfestival.com/" target="_blank" rel="noopener">africatechfestival.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d28"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d28">
+            <p class="note">Principal rassemblement télécom et numérique du continent, au Cape Town International Convention Centre. Le programme 2026 est structuré autour de six piliers dont un consacré à l'IA et à son impact économique. Utile pour la veille sur les infrastructures réseau, cloud et edge qui conditionnent les déploiements de vidéosurveillance à grande échelle.</p>
+            <p class="infos">Du 17 au 19 novembre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://africatechfestival.com/" target="_blank" rel="noopener">Site officiel — africatechfestival.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -496,10 +770,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-11-18" data-q="data centre world paris paris, france technologie volet datacenter du tech show paris, hall 5 de paris expo porte de versailles, pour sa 10e edition. l'organisateur annonce plus de 7 900 professionnels, plus de 310 exposants et environ 150 conferences. se tient conjointement avec les volets cloud et cybersecurite, ce qui permet de couvrir plusieurs lignes de produits en deux jours.">
         <div class="when"><span class="d">18—19</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Data Centre World Paris</h3>
+          <h3><a class="titre" href="https://www.techshowparis.fr/data-centre-world" target="_blank" rel="noopener">Data Centre World Paris</a></h3>
           <p class="where">Paris, France</p>
-          <p class="note">Volet datacenter du Tech Show Paris, hall 5 de Paris Expo Porte de Versailles, pour sa 10e édition. L'organisateur annonce plus de 7 900 professionnels, plus de 310 exposants et environ 150 conférences. Se tient conjointement avec les volets cloud et cybersécurité, ce qui permet de couvrir plusieurs lignes de produits en deux jours.</p>
-          <a class="src" href="https://www.techshowparis.fr/data-centre-world" target="_blank" rel="noopener">techshowparis.fr</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d29"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d29">
+            <p class="note">Volet datacenter du Tech Show Paris, hall 5 de Paris Expo Porte de Versailles, pour sa 10e édition. L'organisateur annonce plus de 7 900 professionnels, plus de 310 exposants et environ 150 conférences. Se tient conjointement avec les volets cloud et cybersécurité, ce qui permet de couvrir plusieurs lignes de produits en deux jours.</p>
+            <p class="infos">Du 18 au 19 novembre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.techshowparis.fr/data-centre-world" target="_blank" rel="noopener">Site officiel — techshowparis.fr</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -510,10 +788,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="geo" data-ia="1" data-maroc="1" data-start="2026-11-25" data-q="forum medays tanger, maroc risque geopolitique 18&lt;sup&gt;e&lt;/sup&gt; edition, theme « monde fragmente : le temps des choix ». plus de 8 000 participants et des delegations de plus de 130 pays. sessions annoncees sur la souverainete, la securite, l’intelligence artificielle et les ressources critiques. le rendez-vous le mieux place pour l’exposition institutionnelle au maroc.">
         <div class="when"><span class="d">25—28</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Forum MEDays</h3>
+          <h3><a class="titre" href="https://medays.org/" target="_blank" rel="noopener">Forum MEDays</a></h3>
           <p class="where">Tanger, Maroc</p>
-          <p class="note">18<sup>e</sup> édition, thème « Monde fragmenté : le temps des choix ». Plus de 8 000 participants et des délégations de plus de 130 pays. Sessions annoncées sur la souveraineté, la sécurité, l’intelligence artificielle et les ressources critiques. Le rendez-vous le mieux placé pour l’exposition institutionnelle au Maroc.</p>
-          <a class="src" href="https://medays.org/" target="_blank" rel="noopener">medays.org</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d30"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d30">
+            <p class="note">18<sup>e</sup> édition, thème « Monde fragmenté : le temps des choix ». Plus de 8 000 participants et des délégations de plus de 130 pays. Sessions annoncées sur la souveraineté, la sécurité, l’intelligence artificielle et les ressources critiques. Le rendez-vous le mieux placé pour l’exposition institutionnelle au Maroc.</p>
+            <p class="infos">25 novembre 2026 · Risque géopolitique · date confirmée</p>
+            <a class="src" href="https://medays.org/" target="_blank" rel="noopener">Site officiel — medays.org</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag geo">Risque géopolitique</span><span class="tag ia">IA</span></div>
@@ -524,10 +806,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="smart" data-maroc="1" data-start="2026-11-25" data-q="elec expo / ener event / tronica expo casablanca, maroc smart city triptyque electricite, energies renouvelables et composants electroniques a la foire internationale de casablanca, avec un volet automatisation industrielle et courants faibles. l'edition 2025 avait reuni plus de 200 exposants de 23 pays. dates relevees sur plusieurs annuaires professionnels concordants, le site de l'organisateur bloquant l'acces automatise : a reconfirmer directement.">
         <div class="when"><span class="d">25—28</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>Elec Expo / EneR Event / Tronica Expo</h3>
+          <h3><a class="titre" href="https://elecexpo.ma/" target="_blank" rel="noopener">Elec Expo / EneR Event / Tronica Expo</a></h3>
           <p class="where">Casablanca, Maroc</p>
-          <p class="note">Triptyque électricité, énergies renouvelables et composants électroniques à la Foire Internationale de Casablanca, avec un volet automatisation industrielle et courants faibles. L'édition 2025 avait réuni plus de 200 exposants de 23 pays. Dates relevées sur plusieurs annuaires professionnels concordants, le site de l'organisateur bloquant l'accès automatisé : à reconfirmer directement.</p>
-          <a class="src" href="https://elecexpo.ma/" target="_blank" rel="noopener">elecexpo.ma</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d31"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d31">
+            <p class="note">Triptyque électricité, énergies renouvelables et composants électroniques à la Foire Internationale de Casablanca, avec un volet automatisation industrielle et courants faibles. L'édition 2025 avait réuni plus de 200 exposants de 23 pays. Dates relevées sur plusieurs annuaires professionnels concordants, le site de l'organisateur bloquant l'accès automatisé : à reconfirmer directement.</p>
+            <p class="infos">Du 25 au 28 novembre 2026 · Smart city · dates à verrouiller</p>
+            <a class="src" href="https://elecexpo.ma/" target="_blank" rel="noopener">Site officiel — elecexpo.ma</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag smart">Smart city</span></div>
@@ -538,10 +824,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="smart" data-maroc="1" data-start="2026-11-25" data-q="sib — salon international du batiment el jadida, maroc smart city salon biennal du batiment, de la construction et de l'immobilier au parc d'exposition mohammed vi d'el jadida, cree en 1986. il concentre promoteurs, bureaux d'etudes et architectes marocains, cible naturelle pour la prescription de controle d'acces et de videosurveillance en phase projet. dates issues d'annuaires professionnels, a verrouiller aupres de l'organisateur.">
         <div class="when"><span class="d">25—29</span><span class="m">Nov 2026</span></div>
         <div class="what">
-          <h3>SIB — Salon International du Bâtiment</h3>
+          <h3><a class="titre" href="https://www.sib.ma/" target="_blank" rel="noopener">SIB — Salon International du Bâtiment</a></h3>
           <p class="where">El Jadida, Maroc</p>
-          <p class="note">Salon biennal du bâtiment, de la construction et de l'immobilier au Parc d'Exposition Mohammed VI d'El Jadida, créé en 1986. Il concentre promoteurs, bureaux d'études et architectes marocains, cible naturelle pour la prescription de contrôle d'accès et de vidéosurveillance en phase projet. Dates issues d'annuaires professionnels, à verrouiller auprès de l'organisateur.</p>
-          <a class="src" href="https://www.sib.ma/" target="_blank" rel="noopener">sib.ma</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d32"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d32">
+            <p class="note">Salon biennal du bâtiment, de la construction et de l'immobilier au Parc d'Exposition Mohammed VI d'El Jadida, créé en 1986. Il concentre promoteurs, bureaux d'études et architectes marocains, cible naturelle pour la prescription de contrôle d'accès et de vidéosurveillance en phase projet. Dates issues d'annuaires professionnels, à verrouiller auprès de l'organisateur.</p>
+            <p class="infos">Du 25 au 29 novembre 2026 · Smart city · dates à verrouiller</p>
+            <a class="src" href="https://www.sib.ma/" target="_blank" rel="noopener">Site officiel — sib.ma</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag smart">Smart city</span></div>
@@ -552,10 +842,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2026-12-01" data-q="forum incyber north america ottawa-gatineau, canada securite declinaison nord-americaine du forum incyber. utile seulement si un developpement amerique du nord est a l’ordre du jour ; sinon, l’edition europeenne de mars 2027 couvre le meme ecosysteme avec une densite bien superieure.">
         <div class="when"><span class="d">1—3</span><span class="m">Déc 2026</span></div>
         <div class="what">
-          <h3>Forum InCyber North America</h3>
+          <h3><a class="titre" href="https://www.forum-fic.com/" target="_blank" rel="noopener">Forum InCyber North America</a></h3>
           <p class="where">Ottawa-Gatineau, Canada</p>
-          <p class="note">Déclinaison nord-américaine du Forum InCyber. Utile seulement si un développement Amérique du Nord est à l’ordre du jour ; sinon, l’édition européenne de mars 2027 couvre le même écosystème avec une densité bien supérieure.</p>
-          <a class="src" href="https://www.forum-fic.com/" target="_blank" rel="noopener">forum-fic.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d33"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d33">
+            <p class="note">Déclinaison nord-américaine du Forum InCyber. Utile seulement si un développement Amérique du Nord est à l’ordre du jour ; sinon, l’édition européenne de mars 2027 couvre le même écosystème avec une densité bien supérieure.</p>
+            <p class="infos">1 décembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.forum-fic.com/" target="_blank" rel="noopener">Site officiel — forum-fic.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -566,10 +860,32 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2026-12-01" data-q="secura north africa alger, algerie securite 8e edition du salon nord-africain de la surete et de la securite, au palais des expositions safex d'alger. l'organisateur indique 5 000 visiteurs professionnels uniques et 85 fournisseurs a l'edition 2024, avec des affaires conclues en protection perimetrique, controle d'acces, incendie et cybersecurite. c'est le salon regional le plus proche du cœur de metier hors maroc.">
         <div class="when"><span class="d">1—3</span><span class="m">Déc 2026</span></div>
         <div class="what">
-          <h3>SECURA North Africa</h3>
+          <h3><a class="titre" href="https://www.securanorthafrica.com/" target="_blank" rel="noopener">SECURA North Africa</a></h3>
           <p class="where">Alger, Algérie</p>
-          <p class="note">8e édition du salon nord-africain de la sûreté et de la sécurité, au palais des expositions SAFEX d'Alger. L'organisateur indique 5 000 visiteurs professionnels uniques et 85 fournisseurs à l'édition 2024, avec des affaires conclues en protection périmétrique, contrôle d'accès, incendie et cybersécurité. C'est le salon régional le plus proche du cœur de métier hors Maroc.</p>
-          <a class="src" href="https://www.securanorthafrica.com/" target="_blank" rel="noopener">securanorthafrica.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d34"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d34">
+            <p class="note">8e édition du salon nord-africain de la sûreté et de la sécurité, au palais des expositions SAFEX d'Alger. L'organisateur indique 5 000 visiteurs professionnels uniques et 85 fournisseurs à l'édition 2024, avec des affaires conclues en protection périmétrique, contrôle d'accès, incendie et cybersécurité. C'est le salon régional le plus proche du cœur de métier hors Maroc.</p>
+            <p class="infos">Du 1 au 3 décembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.securanorthafrica.com/" target="_blank" rel="noopener">Site officiel — securanorthafrica.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="securite" data-start="2026-12-03" data-q="ifsec india new delhi, inde securite salon indien incendie et securite d'informa, au bharat mandapam. l'organisateur cite environ 18 000 visiteurs et plus de 350 marques exposantes, avec des visiteurs venus de 30 pays. sourcing interessant pour du materiel indien competitif sur les segments controle d'acces et detection incendie.">
+        <div class="when"><span class="d">3—5</span><span class="m">Déc 2026</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.ifsecindia.com/" target="_blank" rel="noopener">IFSEC India</a></h3>
+          <p class="where">New Delhi, Inde</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d35"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d35">
+            <p class="note">Salon indien incendie et sécurité d'Informa, au Bharat Mandapam. L'organisateur cite environ 18 000 visiteurs et plus de 350 marques exposantes, avec des visiteurs venus de 30 pays. Sourcing intéressant pour du matériel indien compétitif sur les segments contrôle d'accès et détection incendie.</p>
+            <p class="infos">Du 3 au 5 décembre 2026 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.ifsecindia.com/" target="_blank" rel="noopener">Site officiel — ifsecindia.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -580,10 +896,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-12-07" data-q="black hat europe londres, royaume-uni technologie conference technique de securite offensive et defensive tenue a l'excel de londres, combinant formations, briefings de recherche et espace exposants. le contenu est oriente recherche de vulnerabilites, y compris sur les objets connectes et les systemes de surveillance. utile pour la veille technique et la credibilite aupres de clients grands comptes exigeants sur la securite des equipements deployes.">
         <div class="when"><span class="d">7—10</span><span class="m">Déc 2026</span></div>
         <div class="what">
-          <h3>Black Hat Europe</h3>
+          <h3><a class="titre" href="https://www.blackhat.com/europe/" target="_blank" rel="noopener">Black Hat Europe</a></h3>
           <p class="where">Londres, Royaume-Uni</p>
-          <p class="note">Conférence technique de sécurité offensive et défensive tenue à l'ExCeL de Londres, combinant formations, briefings de recherche et espace exposants. Le contenu est orienté recherche de vulnérabilités, y compris sur les objets connectés et les systèmes de surveillance. Utile pour la veille technique et la crédibilité auprès de clients grands comptes exigeants sur la sécurité des équipements déployés.</p>
-          <a class="src" href="https://www.blackhat.com/europe/" target="_blank" rel="noopener">blackhat.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d36"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d36">
+            <p class="note">Conférence technique de sécurité offensive et défensive tenue à l'ExCeL de Londres, combinant formations, briefings de recherche et espace exposants. Le contenu est orienté recherche de vulnérabilités, y compris sur les objets connectés et les systèmes de surveillance. Utile pour la veille technique et la crédibilité auprès de clients grands comptes exigeants sur la sécurité des équipements déployés.</p>
+            <p class="infos">Du 7 au 10 décembre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.blackhat.com/europe/" target="_blank" rel="noopener">Site officiel — blackhat.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -594,10 +914,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2026-12-07" data-q="gitex global dubai, emirats arabes unis technologie edition 2026 decalee en decembre et deplacee a expo city dubai : le sommet se tient le 7 decembre au dubai world trade centre, l'exposition du 8 au 11 decembre a expo city. nouveaux parcours annonces sur l'ia agentique et la robotique. point de rencontre majeur avec les constructeurs asiatiques de videosurveillance et les distributeurs regionaux, avec des conditions de visa et de logistique favorables depuis le maroc.">
         <div class="when"><span class="d">7—11</span><span class="m">Déc 2026</span></div>
         <div class="what">
-          <h3>GITEX Global</h3>
+          <h3><a class="titre" href="https://www.gitex.com/gitex-global-2026" target="_blank" rel="noopener">GITEX Global</a></h3>
           <p class="where">Dubaï, Émirats arabes unis</p>
-          <p class="note">Édition 2026 décalée en décembre et déplacée à Expo City Dubai : le sommet se tient le 7 décembre au Dubai World Trade Centre, l'exposition du 8 au 11 décembre à Expo City. Nouveaux parcours annoncés sur l'IA agentique et la robotique. Point de rencontre majeur avec les constructeurs asiatiques de vidéosurveillance et les distributeurs régionaux, avec des conditions de visa et de logistique favorables depuis le Maroc.</p>
-          <a class="src" href="https://www.gitex.com/gitex-global-2026" target="_blank" rel="noopener">gitex.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d37"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d37">
+            <p class="note">Édition 2026 décalée en décembre et déplacée à Expo City Dubai : le sommet se tient le 7 décembre au Dubai World Trade Centre, l'exposition du 8 au 11 décembre à Expo City. Nouveaux parcours annoncés sur l'IA agentique et la robotique. Point de rencontre majeur avec les constructeurs asiatiques de vidéosurveillance et les distributeurs régionaux, avec des conditions de visa et de logistique favorables depuis le Maroc.</p>
+            <p class="infos">Du 7 au 11 décembre 2026 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.gitex.com/gitex-global-2026" target="_blank" rel="noopener">Site officiel — gitex.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -611,10 +935,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-01-06" data-q="ces las vegas, etats-unis technologie salon de l'electronique grand public et professionnelle organise par la consumer technology association a las vegas. couvre les capteurs, l'imagerie, la maison connectee et les puces d'inference embarquee qui alimentent la nouvelle generation de cameras. deplacement couteux : a arbitrer selon les objectifs de veille produit plutot que de sourcing immediat.">
         <div class="when"><span class="d">6—9</span><span class="m">Janv 2027</span></div>
         <div class="what">
-          <h3>CES</h3>
+          <h3><a class="titre" href="https://www.ces.tech/" target="_blank" rel="noopener">CES</a></h3>
           <p class="where">Las Vegas, États-Unis</p>
-          <p class="note">Salon de l'électronique grand public et professionnelle organisé par la Consumer Technology Association à Las Vegas. Couvre les capteurs, l'imagerie, la maison connectée et les puces d'inférence embarquée qui alimentent la nouvelle génération de caméras. Déplacement coûteux : à arbitrer selon les objectifs de veille produit plutôt que de sourcing immédiat.</p>
-          <a class="src" href="https://www.ces.tech/" target="_blank" rel="noopener">ces.tech</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d38"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d38">
+            <p class="note">Salon de l'électronique grand public et professionnelle organisé par la Consumer Technology Association à Las Vegas. Couvre les capteurs, l'imagerie, la maison connectée et les puces d'inférence embarquée qui alimentent la nouvelle génération de caméras. Déplacement coûteux : à arbitrer selon les objectifs de veille produit plutôt que de sourcing immédiat.</p>
+            <p class="infos">Du 6 au 9 janvier 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.ces.tech/" target="_blank" rel="noopener">Site officiel — ces.tech</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -625,10 +953,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2027-01-12" data-q="intersec global dubai, emirats arabes unis securite reference mondiale de la surete, de la securite electronique et de la protection incendie : environ 1 400 exposants et 50 000 visiteurs. le salon le plus proche du cœur de metier videosurveillance, controle d’acces et integration. programme cybersecurite integre.">
         <div class="when"><span class="d">12—14</span><span class="m">Janv 2027</span></div>
         <div class="what">
-          <h3>Intersec Global</h3>
+          <h3><a class="titre" href="https://intersecglobal.ae.messefrankfurt.com/dubai/en.html" target="_blank" rel="noopener">Intersec Global</a></h3>
           <p class="where">Dubaï, Émirats arabes unis</p>
-          <p class="note">Référence mondiale de la sûreté, de la sécurité électronique et de la protection incendie : environ 1 400 exposants et 50 000 visiteurs. Le salon le plus proche du cœur de métier vidéosurveillance, contrôle d’accès et intégration. Programme cybersécurité intégré.</p>
-          <a class="src" href="https://intersecglobal.ae.messefrankfurt.com/dubai/en.html" target="_blank" rel="noopener">intersecglobal.ae.messefrankfurt.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d39"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d39">
+            <p class="note">Référence mondiale de la sûreté, de la sécurité électronique et de la protection incendie : environ 1 400 exposants et 50 000 visiteurs. Le salon le plus proche du cœur de métier vidéosurveillance, contrôle d’accès et intégration. Programme cybersécurité intégré.</p>
+            <p class="infos">12 janvier 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://intersecglobal.ae.messefrankfurt.com/dubai/en.html" target="_blank" rel="noopener">Site officiel — intersecglobal.ae.messefrankfurt.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -639,10 +971,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2027-01-19" data-q="perimeter protection nuremberg, allemagne securite salon specialise de nurnbergmesse consacre a la protection perimetrique : clotures, barrieres, controle d'acces vehicules, detection perimetrique et securite du batiment. directement exploitable pour les affaires sur sites industriels, logistiques et energetiques au maroc, ou la detection perimetrique se couple systematiquement a la videosurveillance. l'edition 2025 a reuni environ 220 exposants d'une trentaine de pays et plus de 5 000 visiteurs professionnels.">
         <div class="when"><span class="d">19—21</span><span class="m">Janv 2027</span></div>
         <div class="what">
-          <h3>Perimeter Protection</h3>
+          <h3><a class="titre" href="https://www.perimeter-protection.de/en" target="_blank" rel="noopener">Perimeter Protection</a></h3>
           <p class="where">Nuremberg, Allemagne</p>
-          <p class="note">Salon spécialisé de NürnbergMesse consacré à la protection périmétrique : clôtures, barrières, contrôle d'accès véhicules, détection périmétrique et sécurité du bâtiment. Directement exploitable pour les affaires sur sites industriels, logistiques et énergétiques au Maroc, où la détection périmétrique se couple systématiquement à la vidéosurveillance. L'édition 2025 a réuni environ 220 exposants d'une trentaine de pays et plus de 5 000 visiteurs professionnels.</p>
-          <a class="src" href="https://www.perimeter-protection.de/en" target="_blank" rel="noopener">perimeter-protection.de</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d40"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d40">
+            <p class="note">Salon spécialisé de NürnbergMesse consacré à la protection périmétrique : clôtures, barrières, contrôle d'accès véhicules, détection périmétrique et sécurité du bâtiment. Directement exploitable pour les affaires sur sites industriels, logistiques et énergétiques au Maroc, où la détection périmétrique se couple systématiquement à la vidéosurveillance. L'édition 2025 a réuni environ 220 exposants d'une trentaine de pays et plus de 5 000 visiteurs professionnels.</p>
+            <p class="infos">Du 19 au 21 janvier 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.perimeter-protection.de/en" target="_blank" rel="noopener">Site officiel — perimeter-protection.de</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -653,10 +989,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="defense" data-ia="1" data-start="2027-01-25" data-q="idex &amp; navdex 2027 abu dhabi, emirats arabes unis defense premier salon defense de la region mena, biennal. l’edition 2025 a reuni plus de 1 500 exposants et 206 000 visiteurs. la conference internationale de defense se tient la veille de l’ouverture. volet dedie aux systemes autonomes et a l’ia de defense.">
         <div class="when"><span class="d">25—29</span><span class="m">Janv 2027</span></div>
         <div class="what">
-          <h3>IDEX &amp; NAVDEX 2027</h3>
+          <h3><a class="titre" href="https://www.idexuae.ae/en" target="_blank" rel="noopener">IDEX &amp; NAVDEX 2027</a></h3>
           <p class="where">Abu Dhabi, Émirats arabes unis</p>
-          <p class="note">Premier salon défense de la région MENA, biennal. L’édition 2025 a réuni plus de 1 500 exposants et 206 000 visiteurs. La Conférence internationale de défense se tient la veille de l’ouverture. Volet dédié aux systèmes autonomes et à l’IA de défense.</p>
-          <a class="src" href="https://www.idexuae.ae/en" target="_blank" rel="noopener">idexuae.ae</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d41"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d41">
+            <p class="note">Premier salon défense de la région MENA, biennal. L’édition 2025 a réuni plus de 1 500 exposants et 206 000 visiteurs. La Conférence internationale de défense se tient la veille de l’ouverture. Volet dédié aux systèmes autonomes et à l’IA de défense.</p>
+            <p class="infos">25 janvier 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://www.idexuae.ae/en" target="_blank" rel="noopener">Site officiel — idexuae.ae</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag defense">Défense</span><span class="tag ia">IA</span></div>
@@ -664,13 +1004,35 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="smart" data-start="2027-02-02" data-q="integrated systems europe barcelone, espagne smart city premier salon mondial de l'integration audiovisuelle et des systemes, a la fira barcelona gran via. l'organisateur annonce plus de 1 700 exposants, plus de 101 000 m² d'exposition et des visiteurs de 181 pays, avec un volet smart building. levier direct pour etendre l'activite vers l'affichage dynamique, les salles de controle et la domotique tertiaire.">
+        <div class="when"><span class="d">2—5</span><span class="m">Févr 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.iseurope.org/" target="_blank" rel="noopener">Integrated Systems Europe</a></h3>
+          <p class="where">Barcelone, Espagne</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d42"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d42">
+            <p class="note">Premier salon mondial de l'intégration audiovisuelle et des systèmes, à la Fira Barcelona Gran Via. L'organisateur annonce plus de 1 700 exposants, plus de 101 000 m² d'exposition et des visiteurs de 181 pays, avec un volet Smart Building. Levier direct pour étendre l'activité vers l'affichage dynamique, les salles de contrôle et la domotique tertiaire.</p>
+            <p class="infos">Du 2 au 5 février 2027 · Smart city · date confirmée</p>
+            <a class="src" href="https://www.iseurope.org/" target="_blank" rel="noopener">Site officiel — iseurope.org</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag smart">Smart city</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-02-08" data-q="cisco live emea londres, royaume-uni technologie evenement partenaires et clients de cisco pour la zone emea, qui quitte amsterdam pour londres a partir de l'edition 2027. programme centre sur le reseau, la securite et les certifications, avec un volet formation technique dense. interessant pour la montee en competence des ingenieurs reseau et l'acces aux programmes partenaires du constructeur.">
         <div class="when"><span class="d">8—12</span><span class="m">Févr 2027</span></div>
         <div class="what">
-          <h3>Cisco Live EMEA</h3>
+          <h3><a class="titre" href="https://www.ciscolive.com/emea.html" target="_blank" rel="noopener">Cisco Live EMEA</a></h3>
           <p class="where">Londres, Royaume-Uni</p>
-          <p class="note">Événement partenaires et clients de Cisco pour la zone EMEA, qui quitte Amsterdam pour Londres à partir de l'édition 2027. Programme centré sur le réseau, la sécurité et les certifications, avec un volet formation technique dense. Intéressant pour la montée en compétence des ingénieurs réseau et l'accès aux programmes partenaires du constructeur.</p>
-          <a class="src" href="https://www.ciscolive.com/emea.html" target="_blank" rel="noopener">ciscolive.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d43"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d43">
+            <p class="note">Événement partenaires et clients de Cisco pour la zone EMEA, qui quitte Amsterdam pour Londres à partir de l'édition 2027. Programme centré sur le réseau, la sécurité et les certifications, avec un volet formation technique dense. Intéressant pour la montée en compétence des ingénieurs réseau et l'accès aux programmes partenaires du constructeur.</p>
+            <p class="infos">Du 8 au 12 février 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.ciscolive.com/emea.html" target="_blank" rel="noopener">Site officiel — ciscolive.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -681,10 +1043,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-02-10" data-q="africa tech summit nairobi nairobi, kenya technologie conference tech panafricaine au sarit expo centre, structuree en quatre filieres dont ai &amp; digital. l'organisateur annonce plus de 2 000 delegues, plus de 1 000 entreprises, 170 intervenants et plus de 90 exposants. format conference et networking plutot que salon d'exposition, utile pour identifier partenaires et integrateurs est-africains.">
         <div class="when"><span class="d">10—11</span><span class="m">Févr 2027</span></div>
         <div class="what">
-          <h3>Africa Tech Summit Nairobi</h3>
+          <h3><a class="titre" href="https://www.africatechsummit.com/nairobi/" target="_blank" rel="noopener">Africa Tech Summit Nairobi</a></h3>
           <p class="where">Nairobi, Kenya</p>
-          <p class="note">Conférence tech panafricaine au Sarit Expo Centre, structurée en quatre filières dont AI & Digital. L'organisateur annonce plus de 2 000 délégués, plus de 1 000 entreprises, 170 intervenants et plus de 90 exposants. Format conférence et networking plutôt que salon d'exposition, utile pour identifier partenaires et intégrateurs est-africains.</p>
-          <a class="src" href="https://www.africatechsummit.com/nairobi/" target="_blank" rel="noopener">africatechsummit.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d44"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d44">
+            <p class="note">Conférence tech panafricaine au Sarit Expo Centre, structurée en quatre filières dont AI & Digital. L'organisateur annonce plus de 2 000 délégués, plus de 1 000 entreprises, 170 intervenants et plus de 90 exposants. Format conférence et networking plutôt que salon d'exposition, utile pour identifier partenaires et intégrateurs est-africains.</p>
+            <p class="infos">Du 10 au 11 février 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.africatechsummit.com/nairobi/" target="_blank" rel="noopener">Site officiel — africatechsummit.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -695,10 +1061,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-03-01" data-q="mwc barcelona barcelone, espagne technologie rendez-vous mondial de la connectivite organise par la gsma a la fira gran via de barcelone. couvre reseaux mobiles, edge computing, iot et transmission, briques utiles aux deploiements de videosurveillance sur sites distants. proximite geographique et liaisons aeriennes directes depuis casablanca en font l'un des salons les plus accessibles de la liste.">
         <div class="when"><span class="d">1—4</span><span class="m">Mars 2027</span></div>
         <div class="what">
-          <h3>MWC Barcelona</h3>
+          <h3><a class="titre" href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener">MWC Barcelona</a></h3>
           <p class="where">Barcelone, Espagne</p>
-          <p class="note">Rendez-vous mondial de la connectivité organisé par la GSMA à la Fira Gran Via de Barcelone. Couvre réseaux mobiles, edge computing, IoT et transmission, briques utiles aux déploiements de vidéosurveillance sur sites distants. Proximité géographique et liaisons aériennes directes depuis Casablanca en font l'un des salons les plus accessibles de la liste.</p>
-          <a class="src" href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener">mwcbarcelona.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d45"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d45">
+            <p class="note">Rendez-vous mondial de la connectivité organisé par la GSMA à la Fira Gran Via de Barcelone. Couvre réseaux mobiles, edge computing, IoT et transmission, briques utiles aux déploiements de vidéosurveillance sur sites distants. Proximité géographique et liaisons aériennes directes depuis Casablanca en font l'un des salons les plus accessibles de la liste.</p>
+            <p class="infos">Du 1 au 4 mars 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener">Site officiel — mwcbarcelona.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -706,13 +1076,35 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="defense" data-start="2027-03-01" data-q="enforce tac nuremberg, allemagne defense salon allemand de reference pour la securite interieure, les forces de l'ordre et la defense, reserve aux visiteurs professionnels accredites. l'edition 2026 a reuni plus de 1 400 exposants de 45 pays et environ 26 500 visiteurs professionnels. segment police et forces de securite pertinent pour les marches publics de securite interieure au maroc.">
+        <div class="when"><span class="d">1—3</span><span class="m">Mars 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.enforcetac.com/en" target="_blank" rel="noopener">Enforce Tac</a></h3>
+          <p class="where">Nuremberg, Allemagne</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d46"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d46">
+            <p class="note">Salon allemand de référence pour la sécurité intérieure, les forces de l'ordre et la défense, réservé aux visiteurs professionnels accrédités. L'édition 2026 a réuni plus de 1 400 exposants de 45 pays et environ 26 500 visiteurs professionnels. Segment police et forces de sécurité pertinent pour les marchés publics de sécurité intérieure au Maroc.</p>
+            <p class="infos">Du 1 au 3 mars 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://www.enforcetac.com/en" target="_blank" rel="noopener">Site officiel — enforcetac.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="securite" data-start="2027-03-03" data-q="asis europe liverpool, royaume-uni securite conference annuelle europeenne d'asis international, au convention centre de liverpool, sur le theme « from risk to resilience » ; l'exposition de solutions y est plus reduite que sur un salon classique. interet pour integr-it : acces aux directeurs surete de grands comptes europeens et africains, davantage pour la prescription et le reseau que pour le sourcing produit. l'edition 2026 d'anvers a reuni plus de 1 000 professionnels de plus de 50 pays.">
         <div class="when"><span class="d">3—5</span><span class="m">Mars 2027</span></div>
         <div class="what">
-          <h3>ASIS Europe</h3>
+          <h3><a class="titre" href="https://asiseurope.org/" target="_blank" rel="noopener">ASIS Europe</a></h3>
           <p class="where">Liverpool, Royaume-Uni</p>
-          <p class="note">Conférence annuelle européenne d'ASIS International, au Convention Centre de Liverpool, sur le thème « From Risk to Resilience » ; l'exposition de solutions y est plus réduite que sur un salon classique. Intérêt pour Integr-IT : accès aux directeurs sûreté de grands comptes européens et africains, davantage pour la prescription et le réseau que pour le sourcing produit. L'édition 2026 d'Anvers a réuni plus de 1 000 professionnels de plus de 50 pays.</p>
-          <a class="src" href="https://asiseurope.org/" target="_blank" rel="noopener">asiseurope.org</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d47"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d47">
+            <p class="note">Conférence annuelle européenne d'ASIS International, au Convention Centre de Liverpool, sur le thème « From Risk to Resilience » ; l'exposition de solutions y est plus réduite que sur un salon classique. Intérêt pour Integr-IT : accès aux directeurs sûreté de grands comptes européens et africains, davantage pour la prescription et le réseau que pour le sourcing produit. L'édition 2026 d'Anvers a réuni plus de 1 000 professionnels de plus de 50 pays.</p>
+            <p class="infos">Du 3 au 5 mars 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://asiseurope.org/" target="_blank" rel="noopener">Site officiel — asiseurope.org</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -723,10 +1115,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-start="2027-03-04" data-q="channel summit emea monaco, monaco technologie evenement de distribution it au fairmont de monaco, heritier du format distree, fonde sur des rendez-vous individuels planifies a l'avance. l'organisateur annonce environ 3 000 rendez-vous en deux jours, 90 marques internationales et 300 distributeurs et revendeurs de plus de 50 pays. format le plus direct de la liste pour ouvrir de nouvelles lignes de distribution.">
         <div class="when"><span class="d">4—6</span><span class="m">Mars 2027</span></div>
         <div class="what">
-          <h3>Channel Summit EMEA</h3>
+          <h3><a class="titre" href="https://channel-summit.com/en/emea" target="_blank" rel="noopener">Channel Summit EMEA</a></h3>
           <p class="where">Monaco, Monaco</p>
-          <p class="note">Événement de distribution IT au Fairmont de Monaco, héritier du format DISTREE, fondé sur des rendez-vous individuels planifiés à l'avance. L'organisateur annonce environ 3 000 rendez-vous en deux jours, 90 marques internationales et 300 distributeurs et revendeurs de plus de 50 pays. Format le plus direct de la liste pour ouvrir de nouvelles lignes de distribution.</p>
-          <a class="src" href="https://channel-summit.com/en/emea" target="_blank" rel="noopener">channel-summit.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d48"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d48">
+            <p class="note">Événement de distribution IT au Fairmont de Monaco, héritier du format DISTREE, fondé sur des rendez-vous individuels planifiés à l'avance. L'organisateur annonce environ 3 000 rendez-vous en deux jours, 90 marques internationales et 300 distributeurs et revendeurs de plus de 50 pays. Format le plus direct de la liste pour ouvrir de nouvelles lignes de distribution.</p>
+            <p class="infos">Du 4 au 6 mars 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://channel-summit.com/en/emea" target="_blank" rel="noopener">Site officiel — channel-summit.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span></div>
@@ -737,10 +1133,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2027-03-09" data-q="forum incyber europe lille, france securite 19&lt;sup&gt;e&lt;/sup&gt; edition, sous haut patronage de la presidence de la republique. environ 20 000 participants et 700 partenaires. theme 2027 centre sur l’ia agentique et la gouvernance des systemes autonomes. premier rendez-vous cyber europeen, et le plus pertinent pour le positionnement conseil.">
         <div class="when"><span class="d">9—11</span><span class="m">Mars 2027</span></div>
         <div class="what">
-          <h3>Forum InCyber Europe</h3>
+          <h3><a class="titre" href="https://europe.forum-incyber.com/" target="_blank" rel="noopener">Forum InCyber Europe</a></h3>
           <p class="where">Lille, France</p>
-          <p class="note">19<sup>e</sup> édition, sous haut patronage de la présidence de la République. Environ 20 000 participants et 700 partenaires. Thème 2027 centré sur l’IA agentique et la gouvernance des systèmes autonomes. Premier rendez-vous cyber européen, et le plus pertinent pour le positionnement conseil.</p>
-          <a class="src" href="https://europe.forum-incyber.com/" target="_blank" rel="noopener">europe.forum-incyber.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d49"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d49">
+            <p class="note">19<sup>e</sup> édition, sous haut patronage de la présidence de la République. Environ 20 000 participants et 700 partenaires. Thème 2027 centré sur l’IA agentique et la gouvernance des systèmes autonomes. Premier rendez-vous cyber européen, et le plus pertinent pour le positionnement conseil.</p>
+            <p class="infos">9 mars 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://europe.forum-incyber.com/" target="_blank" rel="noopener">Site officiel — europe.forum-incyber.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -751,10 +1151,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-03-10" data-q="data centre world london londres, royaume-uni technologie composante datacenter du tech show london a l'excel, regroupee avec cloud expo europe et cloud &amp; cyber security expo. l'edition 2026 du tech show london a totalise plus de 31 200 visites, avec 450 intervenants sur 15 scenes. entree gratuite et forte densite d'exposants infrastructure, stockage et reseau.">
         <div class="when"><span class="d">10—11</span><span class="m">Mars 2027</span></div>
         <div class="what">
-          <h3>Data Centre World London</h3>
+          <h3><a class="titre" href="https://www.techshowlondon.co.uk/data-centre-world" target="_blank" rel="noopener">Data Centre World London</a></h3>
           <p class="where">Londres, Royaume-Uni</p>
-          <p class="note">Composante datacenter du Tech Show London à l'ExCeL, regroupée avec Cloud Expo Europe et Cloud & Cyber Security Expo. L'édition 2026 du Tech Show London a totalisé plus de 31 200 visites, avec 450 intervenants sur 15 scènes. Entrée gratuite et forte densité d'exposants infrastructure, stockage et réseau.</p>
-          <a class="src" href="https://www.techshowlondon.co.uk/data-centre-world" target="_blank" rel="noopener">techshowlondon.co.uk</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d50"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d50">
+            <p class="note">Composante datacenter du Tech Show London à l'ExCeL, regroupée avec Cloud Expo Europe et Cloud & Cyber Security Expo. L'édition 2026 du Tech Show London a totalisé plus de 31 200 visites, avec 450 intervenants sur 15 scènes. Entrée gratuite et forte densité d'exposants infrastructure, stockage et réseau.</p>
+            <p class="infos">Du 10 au 11 mars 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.techshowlondon.co.uk/data-centre-world" target="_blank" rel="noopener">Site officiel — techshowlondon.co.uk</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -765,10 +1169,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-03-15" data-q="cloudfest rust, allemagne technologie rassemblement de l'industrie du cloud, de l'hebergement et des infrastructures internet, organise a europa-park a rust. l'edition 2026 a reuni plus de 10 000 participants, 250 intervenants et des delegations de plus de 80 pays. pertinent pour negocier des briques d'hebergement et de vsaas destinees a heberger les flux video des clients.">
         <div class="when"><span class="d">15—18</span><span class="m">Mars 2027</span></div>
         <div class="what">
-          <h3>CloudFest</h3>
+          <h3><a class="titre" href="https://www.cloudfest.com/event" target="_blank" rel="noopener">CloudFest</a></h3>
           <p class="where">Rust, Allemagne</p>
-          <p class="note">Rassemblement de l'industrie du cloud, de l'hébergement et des infrastructures internet, organisé à Europa-Park à Rust. L'édition 2026 a réuni plus de 10 000 participants, 250 intervenants et des délégations de plus de 80 pays. Pertinent pour négocier des briques d'hébergement et de VSaaS destinées à héberger les flux vidéo des clients.</p>
-          <a class="src" href="https://www.cloudfest.com/event" target="_blank" rel="noopener">cloudfest.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d51"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d51">
+            <p class="note">Rassemblement de l'industrie du cloud, de l'hébergement et des infrastructures internet, organisé à Europa-Park à Rust. L'édition 2026 a réuni plus de 10 000 participants, 250 intervenants et des délégations de plus de 80 pays. Pertinent pour négocier des briques d'hébergement et de VSaaS destinées à héberger les flux vidéo des clients.</p>
+            <p class="infos">Du 15 au 18 mars 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.cloudfest.com/event" target="_blank" rel="noopener">Site officiel — cloudfest.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -779,10 +1187,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2027-03-17" data-q="sectech norway lillestrøm, norvege securite edition norvegienne du salon nordique itinerant sectech, a nova spektrum pres d'oslo, dediee aux solutions technologiques de securite physique : video, controle d'acces et alarme intrusion. format compact rassemblant toute la chaine, du client final aux integrateurs et installateurs, ce qui facilite les rendez-vous directs avec les fabricants. l'organisateur ne publie pas de chiffres de frequentation detailles pour l'edition norvegienne.">
         <div class="when"><span class="d">17—18</span><span class="m">Mars 2027</span></div>
         <div class="what">
-          <h3>Sectech Norway</h3>
+          <h3><a class="titre" href="https://www.securityworldmarket.com/sectechexpo/norway/en" target="_blank" rel="noopener">Sectech Norway</a></h3>
           <p class="where">Lillestrøm, Norvège</p>
-          <p class="note">Édition norvégienne du salon nordique itinérant Sectech, à NOVA Spektrum près d'Oslo, dédiée aux solutions technologiques de sécurité physique : vidéo, contrôle d'accès et alarme intrusion. Format compact rassemblant toute la chaîne, du client final aux intégrateurs et installateurs, ce qui facilite les rendez-vous directs avec les fabricants. L'organisateur ne publie pas de chiffres de fréquentation détaillés pour l'édition norvégienne.</p>
-          <a class="src" href="https://www.securityworldmarket.com/sectechexpo/norway/en" target="_blank" rel="noopener">securityworldmarket.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d52"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d52">
+            <p class="note">Édition norvégienne du salon nordique itinérant Sectech, à NOVA Spektrum près d'Oslo, dédiée aux solutions technologiques de sécurité physique : vidéo, contrôle d'accès et alarme intrusion. Format compact rassemblant toute la chaîne, du client final aux intégrateurs et installateurs, ce qui facilite les rendez-vous directs avec les fabricants. L'organisateur ne publie pas de chiffres de fréquentation détaillés pour l'édition norvégienne.</p>
+            <p class="infos">Du 17 au 18 mars 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.securityworldmarket.com/sectechexpo/norway/en" target="_blank" rel="noopener">Site officiel — securityworldmarket.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -790,13 +1202,35 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="defense" data-start="2027-04-04" data-q="sea-air-space national harbor, etats-unis defense exposition maritime de la navy league of the united states, au gaylord national resort du maryland. orientee surveillance maritime, protection portuaire et systemes de detection cotiers. interessante pour la veille sur la securisation des sites portuaires et des infrastructures critiques littorales.">
+        <div class="when"><span class="d">4—7</span><span class="m">Avr 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://seaairspace.org/" target="_blank" rel="noopener">Sea-Air-Space</a></h3>
+          <p class="where">National Harbor, États-Unis</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d53"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d53">
+            <p class="note">Exposition maritime de la Navy League of the United States, au Gaylord National Resort du Maryland. Orientée surveillance maritime, protection portuaire et systèmes de détection côtiers. Intéressante pour la veille sur la sécurisation des sites portuaires et des infrastructures critiques littorales.</p>
+            <p class="infos">Du 4 au 7 avril 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://seaairspace.org/" target="_blank" rel="noopener">Site officiel — seaairspace.org</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-04-05" data-q="rsac conference san francisco, etats-unis technologie conference de reference de l'industrie de la cybersecurite, au moscone center de san francisco, dans sa 36e annee. l'organisateur indique des participants issus de plus de 140 pays et ouvre les inscriptions a l'automne 2026. salon de veille strategique plutot que de sourcing : a reserver a une annee ou un axe cybersecurite est priorise.">
         <div class="when"><span class="d">5—8</span><span class="m">Avr 2027</span></div>
         <div class="what">
-          <h3>RSAC Conference</h3>
+          <h3><a class="titre" href="https://www.rsaconference.com/" target="_blank" rel="noopener">RSAC Conference</a></h3>
           <p class="where">San Francisco, États-Unis</p>
-          <p class="note">Conférence de référence de l'industrie de la cybersécurité, au Moscone Center de San Francisco, dans sa 36e année. L'organisateur indique des participants issus de plus de 140 pays et ouvre les inscriptions à l'automne 2026. Salon de veille stratégique plutôt que de sourcing : à réserver à une année où un axe cybersécurité est priorisé.</p>
-          <a class="src" href="https://www.rsaconference.com/" target="_blank" rel="noopener">rsaconference.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d54"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d54">
+            <p class="note">Conférence de référence de l'industrie de la cybersécurité, au Moscone Center de San Francisco, dans sa 36e année. L'organisateur indique des participants issus de plus de 140 pays et ouvre les inscriptions à l'automne 2026. Salon de veille stratégique plutôt que de sourcing : à réserver à une année où un axe cybersécurité est priorisé.</p>
+            <p class="infos">Du 5 au 8 avril 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.rsaconference.com/" target="_blank" rel="noopener">Site officiel — rsaconference.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -804,13 +1238,89 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="securite" data-ia="1" data-start="2027-04-05" data-q="isc west las vegas, etats-unis securite principal salon nord-americain de la surete electronique, au venetian expo, avec un hall d'exposition ouvert du 7 au 9 avril et le programme sia education@isc des le 5. couvre video, controle d'acces, alarme, drones et convergence avec la cybersecurite. reference pour identifier les nouveaux entrants logiciels avant leur arrivee sur le marche emea.">
+        <div class="when"><span class="d">5—9</span><span class="m">Avr 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.discoverisc.com/west/en-us.html" target="_blank" rel="noopener">ISC West</a></h3>
+          <p class="where">Las Vegas, États-Unis</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d55"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d55">
+            <p class="note">Principal salon nord-américain de la sûreté électronique, au Venetian Expo, avec un hall d'exposition ouvert du 7 au 9 avril et le programme SIA Education@ISC dès le 5. Couvre vidéo, contrôle d'accès, alarme, drones et convergence avec la cybersécurité. Référence pour identifier les nouveaux entrants logiciels avant leur arrivée sur le marché EMEA.</p>
+            <p class="infos">Du 5 au 9 avril 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.discoverisc.com/west/en-us.html" target="_blank" rel="noopener">Site officiel — discoverisc.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="defense" data-start="2027-04-06" data-q="sofins bordeaux, france defense salon des forces speciales et de leurs partenaires industriels, deplace du camp de souge vers le parc des expositions de gironde. l'edition 2025 a reuni 326 exposants, environ 3 500 visiteurs et 57 delegations internationales. format restreint et qualifie, propice aux contacts directs avec des donneurs d'ordre defense francophones.">
+        <div class="when"><span class="d">6—8</span><span class="m">Avr 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://sofins-2027.fr/en/living-room-sofins-2027/" target="_blank" rel="noopener">SOFINS</a></h3>
+          <p class="where">Bordeaux, France</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d56"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d56">
+            <p class="note">Salon des forces spéciales et de leurs partenaires industriels, déplacé du camp de Souge vers le parc des expositions de Gironde. L'édition 2025 a réuni 326 exposants, environ 3 500 visiteurs et 57 délégations internationales. Format restreint et qualifié, propice aux contacts directs avec des donneurs d'ordre défense francophones.</p>
+            <p class="infos">Du 6 au 8 avril 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://sofins-2027.fr/en/living-room-sofins-2027/" target="_blank" rel="noopener">Site officiel — sofins-2027.fr</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="defense" data-start="2027-04-13" data-q="laad defence &amp; security rio de janeiro, bresil defense principal salon de defense et de securite d'amerique latine, au centre riocentro. fort volet securite publique et protection des infrastructures, avec des delegations gouvernementales de toute la region. ouverture vers des fournisseurs bresiliens et vers un marche aux contraintes budgetaires comparables a celles du maroc.">
+        <div class="when"><span class="d">13—16</span><span class="m">Avr 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://laadexpo.com.br/defence/en/about/" target="_blank" rel="noopener">LAAD Defence &amp; Security</a></h3>
+          <p class="where">Rio de Janeiro, Brésil</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d57"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d57">
+            <p class="note">Principal salon de défense et de sécurité d'Amérique latine, au centre Riocentro. Fort volet sécurité publique et protection des infrastructures, avec des délégations gouvernementales de toute la région. Ouverture vers des fournisseurs brésiliens et vers un marché aux contraintes budgétaires comparables à celles du Maroc.</p>
+            <p class="infos">Du 13 au 16 avril 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://laadexpo.com.br/defence/en/about/" target="_blank" rel="noopener">Site officiel — laadexpo.com.br</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="securite" data-ia="1" data-start="2027-04-21" data-q="secutech international taipei, taiwan securite salon phare du reseau secutech, au taipei nangang exhibition centre. il relie securite electronique, incendie, batiment intelligent et aiot, dans un contexte de soutien public taiwanais a l'intelligence artificielle. sourcing utile aupres des fabricants taiwanais de cameras et de composants, souvent mieux places que la chine continentale sur les marches sensibles.">
+        <div class="when"><span class="d">21—23</span><span class="m">Avr 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://secutech.tw.messefrankfurt.com/taipei/en.html" target="_blank" rel="noopener">Secutech International</a></h3>
+          <p class="where">Taipei, Taïwan</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d58"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d58">
+            <p class="note">Salon phare du réseau Secutech, au Taipei Nangang Exhibition Centre. Il relie sécurité électronique, incendie, bâtiment intelligent et AIoT, dans un contexte de soutien public taïwanais à l'intelligence artificielle. Sourcing utile auprès des fabricants taïwanais de caméras et de composants, souvent mieux placés que la Chine continentale sur les marchés sensibles.</p>
+            <p class="infos">Du 21 au 23 avril 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://secutech.tw.messefrankfurt.com/taipei/en.html" target="_blank" rel="noopener">Site officiel — secutech.tw.messefrankfurt.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="tech" data-ia="1" data-maroc="1" data-start="2027-04-26" data-q="gitex africa morocco 2027 marrakech, maroc technologie 5&lt;sup&gt;e&lt;/sup&gt; edition. objectifs annonces par l’organisateur : 1 600 exposants et 60 000 visiteurs. comprend un pavillon gisec dedie a la cybersecurite. le plus gros volume de contacts accessible sans quitter le pays.">
         <div class="when"><span class="d">26—28</span><span class="m">Avr 2027</span></div>
         <div class="what">
-          <h3>GITEX Africa Morocco 2027</h3>
+          <h3><a class="titre" href="https://gitexafrica.com/" target="_blank" rel="noopener">GITEX Africa Morocco 2027</a></h3>
           <p class="where">Marrakech, Maroc</p>
-          <p class="note">5<sup>e</sup> édition. Objectifs annoncés par l’organisateur : 1 600 exposants et 60 000 visiteurs. Comprend un pavillon GISEC dédié à la cybersécurité. Le plus gros volume de contacts accessible sans quitter le pays.</p>
-          <a class="src" href="https://gitexafrica.com/" target="_blank" rel="noopener">gitexafrica.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d59"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d59">
+            <p class="note">5<sup>e</sup> édition. Objectifs annoncés par l’organisateur : 1 600 exposants et 60 000 visiteurs. Comprend un pavillon GISEC dédié à la cybersécurité. Le plus gros volume de contacts accessible sans quitter le pays.</p>
+            <p class="infos">26 avril 2027 · Technologie · dates à verrouiller</p>
+            <a class="src" href="https://gitexafrica.com/" target="_blank" rel="noopener">Site officiel — gitexafrica.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -821,10 +1331,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2027-04-27" data-q="the security event birmingham, royaume-uni securite salon britannique de la securite commerciale et residentielle au nec de birmingham, co-localise avec the fire safety event, the health &amp; safety event et le national cyber security show. c'est le point d'entree le plus efficace vers les marques de videosurveillance et de controle d'acces distribuees au royaume-uni et en irlande, avec un public d'installateurs et d'integrateurs. l'organisateur a annonce 56 115 visiteurs et 1 212 exposants pour l'ensemble de la serie en 2025.">
         <div class="when"><span class="d">27—29</span><span class="m">Avr 2027</span></div>
         <div class="what">
-          <h3>The Security Event</h3>
+          <h3><a class="titre" href="https://www.thesecurityevent.co.uk/" target="_blank" rel="noopener">The Security Event</a></h3>
           <p class="where">Birmingham, Royaume-Uni</p>
-          <p class="note">Salon britannique de la sécurité commerciale et résidentielle au NEC de Birmingham, co-localisé avec The Fire Safety Event, The Health & Safety Event et le National Cyber Security Show. C'est le point d'entrée le plus efficace vers les marques de vidéosurveillance et de contrôle d'accès distribuées au Royaume-Uni et en Irlande, avec un public d'installateurs et d'intégrateurs. L'organisateur a annoncé 56 115 visiteurs et 1 212 exposants pour l'ensemble de la série en 2025.</p>
-          <a class="src" href="https://www.thesecurityevent.co.uk/" target="_blank" rel="noopener">thesecurityevent.co.uk</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d60"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d60">
+            <p class="note">Salon britannique de la sécurité commerciale et résidentielle au NEC de Birmingham, co-localisé avec The Fire Safety Event, The Health & Safety Event et le National Cyber Security Show. C'est le point d'entrée le plus efficace vers les marques de vidéosurveillance et de contrôle d'accès distribuées au Royaume-Uni et en Irlande, avec un public d'installateurs et d'intégrateurs. L'organisateur a annoncé 56 115 visiteurs et 1 212 exposants pour l'ensemble de la série en 2025.</p>
+            <p class="infos">Du 27 au 29 avril 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.thesecurityevent.co.uk/" target="_blank" rel="noopener">Site officiel — thesecurityevent.co.uk</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -835,10 +1349,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="smart" data-ia="1" data-start="2027-05-11" data-q="africa automation technology fair johannesburg, afrique du sud smart city salon de l'automatisation industrielle et du batiment intelligent au gallagher convention centre, avec 28 editions au compteur. le programme met en avant l'automatisation pilotee par ia via l'initiative future labs africa. interessant pour la convergence gtb, supervision et systemes de securite sur sites industriels.">
         <div class="when"><span class="d">11—13</span><span class="m">Mai 2027</span></div>
         <div class="what">
-          <h3>Africa Automation Technology Fair</h3>
+          <h3><a class="titre" href="https://www.africaautomationtechnologyfair.com/" target="_blank" rel="noopener">Africa Automation Technology Fair</a></h3>
           <p class="where">Johannesburg, Afrique du Sud</p>
-          <p class="note">Salon de l'automatisation industrielle et du bâtiment intelligent au Gallagher Convention Centre, avec 28 éditions au compteur. Le programme met en avant l'automatisation pilotée par IA via l'initiative Future Labs Africa. Intéressant pour la convergence GTB, supervision et systèmes de sécurité sur sites industriels.</p>
-          <a class="src" href="https://www.africaautomationtechnologyfair.com/" target="_blank" rel="noopener">africaautomationtechnologyfair.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d61"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d61">
+            <p class="note">Salon de l'automatisation industrielle et du bâtiment intelligent au Gallagher Convention Centre, avec 28 éditions au compteur. Le programme met en avant l'automatisation pilotée par IA via l'initiative Future Labs Africa. Intéressant pour la convergence GTB, supervision et systèmes de sécurité sur sites industriels.</p>
+            <p class="infos">Du 11 au 13 mai 2027 · Smart city · date confirmée</p>
+            <a class="src" href="https://www.africaautomationtechnologyfair.com/" target="_blank" rel="noopener">Site officiel — africaautomationtechnologyfair.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag smart">Smart city</span><span class="tag ia">IA</span></div>
@@ -849,10 +1367,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-05-12" data-q="ai everything kenya x gitex kenya nairobi, kenya technologie extension est-africaine de la marque gitex, au kenya international convention centre de nairobi. l'organisateur annonce plus de 10 000 dirigeants tech, plus de 400 entreprises et startups ia, 125 entites gouvernementales et 75 pays representes. bon poste d'observation pour l'analytique video par ia et les marches publics de securite urbaine en afrique de l'est.">
         <div class="when"><span class="d">12—14</span><span class="m">Mai 2027</span></div>
         <div class="what">
-          <h3>AI Everything Kenya x GITEX Kenya</h3>
+          <h3><a class="titre" href="https://www.aieverythingkenya.com/" target="_blank" rel="noopener">AI Everything Kenya x GITEX Kenya</a></h3>
           <p class="where">Nairobi, Kenya</p>
-          <p class="note">Extension est-africaine de la marque GITEX, au Kenya International Convention Centre de Nairobi. L'organisateur annonce plus de 10 000 dirigeants tech, plus de 400 entreprises et startups IA, 125 entités gouvernementales et 75 pays représentés. Bon poste d'observation pour l'analytique vidéo par IA et les marchés publics de sécurité urbaine en Afrique de l'Est.</p>
-          <a class="src" href="https://www.aieverythingkenya.com/" target="_blank" rel="noopener">aieverythingkenya.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d62"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d62">
+            <p class="note">Extension est-africaine de la marque GITEX, au Kenya International Convention Centre de Nairobi. L'organisateur annonce plus de 10 000 dirigeants tech, plus de 400 entreprises et startups IA, 125 entités gouvernementales et 75 pays représentés. Bon poste d'observation pour l'analytique vidéo par IA et les marchés publics de sécurité urbaine en Afrique de l'Est.</p>
+            <p class="infos">Du 12 au 14 mai 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.aieverythingkenya.com/" target="_blank" rel="noopener">Site officiel — aieverythingkenya.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -860,13 +1382,35 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="defense" data-start="2027-05-12" data-q="indo defence expo &amp; forum jakarta, indonesie defense salon tri-armees officiel indonesien, integrant indo aerospace et indo marine, reporte de novembre 2026 a mai 2027. l'edition precedente a rassemble 1 183 exposants de 55 pays et plus de 45 600 visiteurs de 67 pays. le lieu exact reste a confirmer aupres de l'organisateur ; les journees du 12 au 14 sont reservees aux professionnels.">
+        <div class="when"><span class="d">12—15</span><span class="m">Mai 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://indodefence.com/" target="_blank" rel="noopener">Indo Defence Expo &amp; Forum</a></h3>
+          <p class="where">Jakarta, Indonésie</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d63"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d63">
+            <p class="note">Salon tri-armées officiel indonésien, intégrant Indo Aerospace et Indo Marine, reporté de novembre 2026 à mai 2027. L'édition précédente a rassemblé 1 183 exposants de 55 pays et plus de 45 600 visiteurs de 67 pays. Le lieu exact reste à confirmer auprès de l'organisateur ; les journées du 12 au 14 sont réservées aux professionnels.</p>
+            <p class="infos">Du 12 au 15 mai 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://indodefence.com/" target="_blank" rel="noopener">Site officiel — indodefence.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-05-17" data-q="dcd connect new york new york, etats-unis technologie edition nord-americaine du circuit dcd connect, centree sur le financement, la construction et l'exploitation des centres de donnees. public compose d'operateurs, de hyperscalers et de fournisseurs d'infrastructure. interet limite au sourcing de technologies datacenter avancees : a considerer comme optionnel face aux editions europeennes plus accessibles.">
         <div class="when"><span class="d">17—18</span><span class="m">Mai 2027</span></div>
         <div class="what">
-          <h3>DCD Connect New York</h3>
+          <h3><a class="titre" href="https://www.datacenterdynamics.com/en/dcd-connect-live/" target="_blank" rel="noopener">DCD Connect New York</a></h3>
           <p class="where">New York, États-Unis</p>
-          <p class="note">Édition nord-américaine du circuit DCD Connect, centrée sur le financement, la construction et l'exploitation des centres de données. Public composé d'opérateurs, de hyperscalers et de fournisseurs d'infrastructure. Intérêt limité au sourcing de technologies datacenter avancées : à considérer comme optionnel face aux éditions européennes plus accessibles.</p>
-          <a class="src" href="https://www.datacenterdynamics.com/en/dcd-connect-live/" target="_blank" rel="noopener">datacenterdynamics.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d64"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d64">
+            <p class="note">Édition nord-américaine du circuit DCD Connect, centrée sur le financement, la construction et l'exploitation des centres de données. Public composé d'opérateurs, de hyperscalers et de fournisseurs d'infrastructure. Intérêt limité au sourcing de technologies datacenter avancées : à considérer comme optionnel face aux éditions européennes plus accessibles.</p>
+            <p class="infos">Du 17 au 18 mai 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.datacenterdynamics.com/en/dcd-connect-live/" target="_blank" rel="noopener">Site officiel — datacenterdynamics.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -877,10 +1421,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2027-05-19" data-q="securex poznan, pologne securite salon international polonais des systemes de securite, organise aux foires internationales de poznan ; l'organisateur annonce pour 2027 une premiere edition commune sur deux jours. interet pour integr-it : l'europe centrale concentre des fabricants de controle d'acces et de videosurveillance ip a tarifs competitifs, souvent ouverts a des distributeurs hors ue. l'organisateur n'a pas encore publie de bilan chiffre pour l'edition 2026.">
         <div class="when"><span class="d">19—20</span><span class="m">Mai 2027</span></div>
         <div class="what">
-          <h3>Securex</h3>
+          <h3><a class="titre" href="https://securex.pl/en/" target="_blank" rel="noopener">Securex</a></h3>
           <p class="where">Poznań, Pologne</p>
-          <p class="note">Salon international polonais des systèmes de sécurité, organisé aux Foires internationales de Poznań ; l'organisateur annonce pour 2027 une première édition commune sur deux jours. Intérêt pour Integr-IT : l'Europe centrale concentre des fabricants de contrôle d'accès et de vidéosurveillance IP à tarifs compétitifs, souvent ouverts à des distributeurs hors UE. L'organisateur n'a pas encore publié de bilan chiffré pour l'édition 2026.</p>
-          <a class="src" href="https://securex.pl/en/" target="_blank" rel="noopener">securex.pl</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d65"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d65">
+            <p class="note">Salon international polonais des systèmes de sécurité, organisé aux Foires internationales de Poznań ; l'organisateur annonce pour 2027 une première édition commune sur deux jours. Intérêt pour Integr-IT : l'Europe centrale concentre des fabricants de contrôle d'accès et de vidéosurveillance IP à tarifs compétitifs, souvent ouverts à des distributeurs hors UE. L'organisateur n'a pas encore publié de bilan chiffré pour l'édition 2026.</p>
+            <p class="infos">Du 19 au 20 mai 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://securex.pl/en/" target="_blank" rel="noopener">Site officiel — securex.pl</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -891,10 +1439,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2027-06-01" data-q="securex south africa johannesburg, afrique du sud securite principal salon africain de la securite electronique, au gallagher convention centre, organise conjointement avec firexpo, a-osh expo et facilities management expo. les quatre salons partagent un meme badge visiteur, ce qui couvre en trois jours toute la chaine surete-incendie-exploitation. reference pour le sourcing fabricants et la veille produit videosurveillance et controle d'acces.">
         <div class="when"><span class="d">1—3</span><span class="m">Juin 2027</span></div>
         <div class="what">
-          <h3>Securex South Africa</h3>
+          <h3><a class="titre" href="https://www.securex.co.za/" target="_blank" rel="noopener">Securex South Africa</a></h3>
           <p class="where">Johannesburg, Afrique du Sud</p>
-          <p class="note">Principal salon africain de la sécurité électronique, au Gallagher Convention Centre, organisé conjointement avec Firexpo, A-OSH Expo et Facilities Management Expo. Les quatre salons partagent un même badge visiteur, ce qui couvre en trois jours toute la chaîne sûreté-incendie-exploitation. Référence pour le sourcing fabricants et la veille produit vidéosurveillance et contrôle d'accès.</p>
-          <a class="src" href="https://www.securex.co.za/" target="_blank" rel="noopener">securex.co.za</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d66"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d66">
+            <p class="note">Principal salon africain de la sécurité électronique, au Gallagher Convention Centre, organisé conjointement avec Firexpo, A-OSH Expo et Facilities Management Expo. Les quatre salons partagent un même badge visiteur, ce qui couvre en trois jours toute la chaîne sûreté-incendie-exploitation. Référence pour le sourcing fabricants et la veille produit vidéosurveillance et contrôle d'accès.</p>
+            <p class="infos">Du 1 au 3 juin 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.securex.co.za/" target="_blank" rel="noopener">Site officiel — securex.co.za</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -905,10 +1457,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-maroc="1" data-start="2027-06-08" data-q="sit africa forum marrakech, maroc securite format ferme sur quatre jours : plus de 350 rssi de grandes organisations africaines, agenda de rendez-vous individuels programmes a l’avance. volume faible, qualite de contact elevee. le meilleur rapport effort-resultat du calendrier pour une activite de conseil.">
         <div class="when"><span class="d">8—11</span><span class="m">Juin 2027</span></div>
         <div class="what">
-          <h3>SIT Africa Forum</h3>
+          <h3><a class="titre" href="https://sit.africa/" target="_blank" rel="noopener">SIT Africa Forum</a></h3>
           <p class="where">Marrakech, Maroc</p>
-          <p class="note">Format fermé sur quatre jours : plus de 350 RSSI de grandes organisations africaines, agenda de rendez-vous individuels programmés à l’avance. Volume faible, qualité de contact élevée. Le meilleur rapport effort-résultat du calendrier pour une activité de conseil.</p>
-          <a class="src" href="https://sit.africa/" target="_blank" rel="noopener">sit.africa</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d67"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d67">
+            <p class="note">Format fermé sur quatre jours : plus de 350 RSSI de grandes organisations africaines, agenda de rendez-vous individuels programmés à l’avance. Volume faible, qualité de contact élevée. Le meilleur rapport effort-résultat du calendrier pour une activité de conseil.</p>
+            <p class="infos">8 juin 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://sit.africa/" target="_blank" rel="noopener">Site officiel — sit.africa</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -919,10 +1475,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-06-08" data-q="infosecurity europe londres, royaume-uni technologie salon europeen de la securite de l'information a l'excel de londres, format exposition et conferences sur trois jours. concentre les editeurs et distributeurs a valeur ajoutee en cybersecurite, avec un volet gouvernance et conformite. complementaire de it-sa pour structurer une offre securite reseau adossee aux systemes de videosurveillance ip.">
         <div class="when"><span class="d">8—10</span><span class="m">Juin 2027</span></div>
         <div class="what">
-          <h3>Infosecurity Europe</h3>
+          <h3><a class="titre" href="https://www.infosecurityeurope.com/" target="_blank" rel="noopener">Infosecurity Europe</a></h3>
           <p class="where">Londres, Royaume-Uni</p>
-          <p class="note">Salon européen de la sécurité de l'information à l'ExCeL de Londres, format exposition et conférences sur trois jours. Concentre les éditeurs et distributeurs à valeur ajoutée en cybersécurité, avec un volet gouvernance et conformité. Complémentaire de it-sa pour structurer une offre sécurité réseau adossée aux systèmes de vidéosurveillance IP.</p>
-          <a class="src" href="https://www.infosecurityeurope.com/" target="_blank" rel="noopener">infosecurityeurope.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d68"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d68">
+            <p class="note">Salon européen de la sécurité de l'information à l'ExCeL de Londres, format exposition et conférences sur trois jours. Concentre les éditeurs et distributeurs à valeur ajoutée en cybersécurité, avec un volet gouvernance et conformité. Complémentaire de it-sa pour structurer une offre sécurité réseau adossée aux systèmes de vidéosurveillance IP.</p>
+            <p class="infos">Du 8 au 10 juin 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.infosecurityeurope.com/" target="_blank" rel="noopener">Site officiel — infosecurityeurope.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -933,10 +1493,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-06-16" data-q="vivatech paris, france technologie salon technologique et startups a paris expo porte de versailles. l'edition 2026 a annonce 200 000 visiteurs, 4 500 exposants et 15 000 startups de 165 pays. utile pour la veille sur les technologies emergentes et les partenariats francophones, moins pour l'approvisionnement en materiel.">
         <div class="when"><span class="d">16—19</span><span class="m">Juin 2027</span></div>
         <div class="what">
-          <h3>VivaTech</h3>
+          <h3><a class="titre" href="https://vivatechnology.com/" target="_blank" rel="noopener">VivaTech</a></h3>
           <p class="where">Paris, France</p>
-          <p class="note">Salon technologique et startups à Paris Expo Porte de Versailles. L'édition 2026 a annoncé 200 000 visiteurs, 4 500 exposants et 15 000 startups de 165 pays. Utile pour la veille sur les technologies émergentes et les partenariats francophones, moins pour l'approvisionnement en matériel.</p>
-          <a class="src" href="https://vivatechnology.com/" target="_blank" rel="noopener">vivatechnology.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d69"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d69">
+            <p class="note">Salon technologique et startups à Paris Expo Porte de Versailles. L'édition 2026 a annoncé 200 000 visiteurs, 4 500 exposants et 15 000 startups de 165 pays. Utile pour la veille sur les technologies émergentes et les partenariats francophones, moins pour l'approvisionnement en matériel.</p>
+            <p class="infos">Du 16 au 19 juin 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://vivatechnology.com/" target="_blank" rel="noopener">Site officiel — vivatechnology.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -947,10 +1511,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="geo" data-start="2027-06-22" data-q="africa security symposium ville a confirmer, afrique risque geopolitique 14e edition du symposium panafricain de securite organise par pnyx, en cooperation avec la commission de l'union africaine, les nations unies et interpol. environ 350 delegues attendus, ministres, acheteurs publics et fournisseurs, avec des rendez-vous d'affaires programmes en un-a-un. les dates sont publiees mais la ville hote reste indiquee a confirmer.">
         <div class="when"><span class="d">22—24</span><span class="m">Juin 2027</span></div>
         <div class="what">
-          <h3>Africa Security Symposium</h3>
+          <h3><a class="titre" href="https://asec.group/" target="_blank" rel="noopener">Africa Security Symposium</a></h3>
           <p class="where">Ville à confirmer, Afrique</p>
-          <p class="note">14e édition du symposium panafricain de sécurité organisé par Pnyx, en coopération avec la Commission de l'Union africaine, les Nations unies et Interpol. Environ 350 délégués attendus, ministres, acheteurs publics et fournisseurs, avec des rendez-vous d'affaires programmés en un-à-un. Les dates sont publiées mais la ville hôte reste indiquée à confirmer.</p>
-          <a class="src" href="https://asec.group/" target="_blank" rel="noopener">asec.group</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d70"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d70">
+            <p class="note">14e édition du symposium panafricain de sécurité organisé par Pnyx, en coopération avec la Commission de l'Union africaine, les Nations unies et Interpol. Environ 350 délégués attendus, ministres, acheteurs publics et fournisseurs, avec des rendez-vous d'affaires programmés en un-à-un. Les dates sont publiées mais la ville hôte reste indiquée à confirmer.</p>
+            <p class="infos">Du 22 au 24 juin 2027 · Risque géopolitique · dates à verrouiller</p>
+            <a class="src" href="https://asec.group/" target="_blank" rel="noopener">Site officiel — asec.group</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag geo">Risque géopolitique</span></div>
@@ -964,10 +1532,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="tech" data-ia="1" data-start="2027-07-31" data-q="black hat usa las vegas, etats-unis technologie edition americaine de black hat au mandalay bay convention center de las vegas, avec plusieurs jours de formations suivis des briefings et de l'espace exposants. les travaux presentes portent regulierement sur les failles des cameras ip et des systemes de controle d'acces. evenement de reference technique, a envisager uniquement si un axe cybersecurite structure est engage.">
         <div class="when"><span class="d">31—5</span><span class="m">Août 2027</span></div>
         <div class="what">
-          <h3>Black Hat USA</h3>
+          <h3><a class="titre" href="https://www.blackhat.com/upcoming.html" target="_blank" rel="noopener">Black Hat USA</a></h3>
           <p class="where">Las Vegas, États-Unis</p>
-          <p class="note">Édition américaine de Black Hat au Mandalay Bay Convention Center de Las Vegas, avec plusieurs jours de formations suivis des briefings et de l'espace exposants. Les travaux présentés portent régulièrement sur les failles des caméras IP et des systèmes de contrôle d'accès. Événement de référence technique, à envisager uniquement si un axe cybersécurité structuré est engagé.</p>
-          <a class="src" href="https://www.blackhat.com/upcoming.html" target="_blank" rel="noopener">blackhat.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d71"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d71">
+            <p class="note">Édition américaine de Black Hat au Mandalay Bay Convention Center de Las Vegas, avec plusieurs jours de formations suivis des briefings et de l'espace exposants. Les travaux présentés portent régulièrement sur les failles des caméras IP et des systèmes de contrôle d'accès. Événement de référence technique, à envisager uniquement si un axe cybersécurité structuré est engagé.</p>
+            <p class="infos">Du 31 juillet au 5 août 2027 · Technologie · date confirmée</p>
+            <a class="src" href="https://www.blackhat.com/upcoming.html" target="_blank" rel="noopener">Site officiel — blackhat.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag tech">Technologie</span><span class="tag ia">IA</span></div>
@@ -978,10 +1550,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="defense" data-ia="1" data-start="2027-09-07" data-q="dsei uk 2027 londres, royaume-uni defense salon defense et securite biennal a excel london : environ 1 600 exposants et 45 000 visiteurs. zones dediees aerospatial, terrestre, naval, spatial et technologies, avec une part croissante consacree au cyber et a l’autonomie.">
         <div class="when"><span class="d">7—10</span><span class="m">Sept 2027</span></div>
         <div class="what">
-          <h3>DSEI UK 2027</h3>
+          <h3><a class="titre" href="https://www.dsei.co.uk/" target="_blank" rel="noopener">DSEI UK 2027</a></h3>
           <p class="where">Londres, Royaume-Uni</p>
-          <p class="note">Salon défense et sécurité biennal à ExCeL London : environ 1 600 exposants et 45 000 visiteurs. Zones dédiées aérospatial, terrestre, naval, spatial et technologies, avec une part croissante consacrée au cyber et à l’autonomie.</p>
-          <a class="src" href="https://www.dsei.co.uk/" target="_blank" rel="noopener">dsei.co.uk</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d72"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d72">
+            <p class="note">Salon défense et sécurité biennal à ExCeL London : environ 1 600 exposants et 45 000 visiteurs. Zones dédiées aérospatial, terrestre, naval, spatial et technologies, avec une part croissante consacrée au cyber et à l’autonomie.</p>
+            <p class="infos">7 septembre 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://www.dsei.co.uk/" target="_blank" rel="noopener">Site officiel — dsei.co.uk</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag defense">Défense</span><span class="tag ia">IA</span></div>
@@ -992,10 +1568,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2027-09-28" data-q="salon aps paris, france securite salon parisien specialise surete-securite et cyberprevention, successeur d'expoprotection securite, a paris porte de versailles ; il met en avant la video intelligente, le controle d'acces et l'alarme intrusion. format resserre et entierement francophone, adapte a un programme dense de rendez-vous cibles avec fabricants et distributeurs francais, y compris sur la conformite rgpd et ai act. l'edition 2025 a reuni 126 exposants et pres de 4 800 visiteurs, dont 71 % de decideurs.">
         <div class="when"><span class="d">28—30</span><span class="m">Sept 2027</span></div>
         <div class="what">
-          <h3>Salon APS</h3>
+          <h3><a class="titre" href="https://www.salon-aps.com/" target="_blank" rel="noopener">Salon APS</a></h3>
           <p class="where">Paris, France</p>
-          <p class="note">Salon parisien spécialisé sûreté-sécurité et cyberprévention, successeur d'Expoprotection Sécurité, à Paris Porte de Versailles ; il met en avant la vidéo intelligente, le contrôle d'accès et l'alarme intrusion. Format resserré et entièrement francophone, adapté à un programme dense de rendez-vous ciblés avec fabricants et distributeurs français, y compris sur la conformité RGPD et AI Act. L'édition 2025 a réuni 126 exposants et près de 4 800 visiteurs, dont 71 % de décideurs.</p>
-          <a class="src" href="https://www.salon-aps.com/" target="_blank" rel="noopener">salon-aps.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d73"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d73">
+            <p class="note">Salon parisien spécialisé sûreté-sécurité et cyberprévention, successeur d'Expoprotection Sécurité, à Paris Porte de Versailles ; il met en avant la vidéo intelligente, le contrôle d'accès et l'alarme intrusion. Format resserré et entièrement francophone, adapté à un programme dense de rendez-vous ciblés avec fabricants et distributeurs français, y compris sur la conformité RGPD et AI Act. L'édition 2025 a réuni 126 exposants et près de 4 800 visiteurs, dont 71 % de décideurs.</p>
+            <p class="infos">Du 28 au 30 septembre 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.salon-aps.com/" target="_blank" rel="noopener">Site officiel — salon-aps.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -1006,10 +1586,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="defense" data-maroc="1" data-start="2027-10-05" data-q="aerospace meetings casablanca casablanca, maroc defense convention d'affaires biennale de la filiere aeronautique, spatiale et defense marocaine, tenue a nouaceur ou a l'ofec selon les editions. l'edition 2023 avait rassemble 250 exposants, 650 entreprises et 20 pays. cible utile pour la securisation de sites industriels sous-traitants aeronautiques ; l'edition 2027 est annoncee par les annuaires mais pas encore confirmee par l'organisateur.">
         <div class="when"><span class="d">5—7</span><span class="m">Oct 2027</span></div>
         <div class="what">
-          <h3>Aerospace Meetings Casablanca</h3>
+          <h3><a class="titre" href="https://casablanca.bciaerospace.com/" target="_blank" rel="noopener">Aerospace Meetings Casablanca</a></h3>
           <p class="where">Casablanca, Maroc</p>
-          <p class="note">Convention d'affaires biennale de la filière aéronautique, spatiale et défense marocaine, tenue à Nouaceur ou à l'OFEC selon les éditions. L'édition 2023 avait rassemblé 250 exposants, 650 entreprises et 20 pays. Cible utile pour la sécurisation de sites industriels sous-traitants aéronautiques ; l'édition 2027 est annoncée par les annuaires mais pas encore confirmée par l'organisateur.</p>
-          <a class="src" href="https://casablanca.bciaerospace.com/" target="_blank" rel="noopener">casablanca.bciaerospace.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d74"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d74">
+            <p class="note">Convention d'affaires biennale de la filière aéronautique, spatiale et défense marocaine, tenue à Nouaceur ou à l'OFEC selon les éditions. L'édition 2023 avait rassemblé 250 exposants, 650 entreprises et 20 pays. Cible utile pour la sécurisation de sites industriels sous-traitants aéronautiques ; l'édition 2027 est annoncée par les annuaires mais pas encore confirmée par l'organisateur.</p>
+            <p class="infos">Du 5 au 7 octobre 2027 · Défense · dates à verrouiller</p>
+            <a class="src" href="https://casablanca.bciaerospace.com/" target="_blank" rel="noopener">Site officiel — casablanca.bciaerospace.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag defense">Défense</span></div>
@@ -1020,10 +1604,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-start="2027-10-26" data-q="sectech sweden stockholm, suede securite edition suedoise du salon sectech, a stockholmsmassan, consacree aux produits et services technologiques de securite physique. complement de skydd sur un format professionnel reduit, avec un public d'integrateurs et d'installateurs scandinaves et un acces direct aux responsables export des marques nordiques. l'organisateur annonce environ 115 entreprises exposantes pour l'edition 2027.">
         <div class="when"><span class="d">26—27</span><span class="m">Oct 2027</span></div>
         <div class="what">
-          <h3>Sectech Sweden</h3>
+          <h3><a class="titre" href="https://www.securityworldmarket.com/sectechexpo/sweden/en" target="_blank" rel="noopener">Sectech Sweden</a></h3>
           <p class="where">Stockholm, Suède</p>
-          <p class="note">Édition suédoise du salon Sectech, à Stockholmsmässan, consacrée aux produits et services technologiques de sécurité physique. Complément de SKYDD sur un format professionnel réduit, avec un public d'intégrateurs et d'installateurs scandinaves et un accès direct aux responsables export des marques nordiques. L'organisateur annonce environ 115 entreprises exposantes pour l'édition 2027.</p>
-          <a class="src" href="https://www.securityworldmarket.com/sectechexpo/sweden/en" target="_blank" rel="noopener">securityworldmarket.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d75"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d75">
+            <p class="note">Édition suédoise du salon Sectech, à Stockholmsmässan, consacrée aux produits et services technologiques de sécurité physique. Complément de SKYDD sur un format professionnel réduit, avec un public d'intégrateurs et d'installateurs scandinaves et un accès direct aux responsables export des marques nordiques. L'organisateur annonce environ 115 entreprises exposantes pour l'édition 2027.</p>
+            <p class="infos">Du 26 au 27 octobre 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.securityworldmarket.com/sectechexpo/sweden/en" target="_blank" rel="noopener">Site officiel — securityworldmarket.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span></div>
@@ -1031,13 +1619,71 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="securite" data-start="2027-10-28" data-q="cpse — china public security expo shenzhen, chine securite 21e edition du plus grand salon mondial de securite electronique, au shenzhen convention &amp; exhibition center. les repertoires professionnels annoncent fin octobre 2027, mais le site officiel n'a pas encore publie les dates : a reverifier avant tout engagement. evenement biennal cle pour negocier en direct avec hikvision, dahua, uniview et l'ecosysteme oem de shenzhen.">
+        <div class="when"><span class="d">28—31</span><span class="m">Oct 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.cpse.com.cn/en/" target="_blank" rel="noopener">CPSE — China Public Security Expo</a></h3>
+          <p class="where">Shenzhen, Chine</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d76"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d76">
+            <p class="note">21e édition du plus grand salon mondial de sécurité électronique, au Shenzhen Convention & Exhibition Center. Les répertoires professionnels annoncent fin octobre 2027, mais le site officiel n'a pas encore publié les dates : à revérifier avant tout engagement. Événement biennal clé pour négocier en direct avec Hikvision, Dahua, Uniview et l'écosystème OEM de Shenzhen.</p>
+            <p class="infos">Du 28 au 31 octobre 2027 · Sécurité · dates à verrouiller</p>
+            <a class="src" href="https://www.cpse.com.cn/en/" target="_blank" rel="noopener">Site officiel — cpse.com.cn</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag securite">Sécurité</span></div>
+          <span class="status tentative"><span class="dot"></span>Dates à verrouiller</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="defense" data-start="2027-11-08" data-q="defense &amp; security thailand bangkok, thailande defense salon tri-armees thailandais a l'impact exhibition &amp; convention center de muang thong thani. il couvre la defense et la securite interieure pour l'ensemble de l'asean, avec un volet surveillance et protection des frontieres. bon poste d'observation des solutions asiatiques de securite interieure a cout maitrise.">
+        <div class="when"><span class="d">8—11</span><span class="m">Nov 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.asiandefense.com/2027/en/about_show.asp" target="_blank" rel="noopener">Defense &amp; Security Thailand</a></h3>
+          <p class="where">Bangkok, Thaïlande</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d77"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d77">
+            <p class="note">Salon tri-armées thaïlandais à l'IMPACT Exhibition & Convention Center de Muang Thong Thani. Il couvre la défense et la sécurité intérieure pour l'ensemble de l'ASEAN, avec un volet surveillance et protection des frontières. Bon poste d'observation des solutions asiatiques de sécurité intérieure à coût maîtrisé.</p>
+            <p class="infos">Du 8 au 11 novembre 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://www.asiandefense.com/2027/en/about_show.asp" target="_blank" rel="noopener">Site officiel — asiandefense.com</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
+      <article class="row" data-sector="defense" data-start="2027-11-15" data-q="dubai airshow dubai, emirats arabes unis defense salon aeronautique et de defense de dubai, sur le site de dubai world central. au-dela de l'aviation, il concentre les systemes de surveillance, de detection et de securite aeroportuaire ainsi que les delegations gouvernementales du golfe. utile pour la veille sur la securisation des aeroports et des zones logistiques.">
+        <div class="when"><span class="d">15—19</span><span class="m">Nov 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://www.dubaiairshow.aero/en/dubai-airshow.html" target="_blank" rel="noopener">Dubai Airshow</a></h3>
+          <p class="where">Dubaï, Émirats arabes unis</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d78"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d78">
+            <p class="note">Salon aéronautique et de défense de Dubaï, sur le site de Dubai World Central. Au-delà de l'aviation, il concentre les systèmes de surveillance, de détection et de sécurité aéroportuaire ainsi que les délégations gouvernementales du Golfe. Utile pour la veille sur la sécurisation des aéroports et des zones logistiques.</p>
+            <p class="infos">Du 15 au 19 novembre 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://www.dubaiairshow.aero/en/dubai-airshow.html" target="_blank" rel="noopener">Site officiel — dubaiairshow.aero</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag defense">Défense</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="securite" data-ia="1" data-start="2027-11-16" data-q="milipol paris 2027 paris nord villepinte, france securite 25&lt;sup&gt;e&lt;/sup&gt; edition, sous l’egide du ministere de l’interieur francais. l’edition 2025 a reuni 1 171 exposants et plus de 32 000 visiteurs de 160 pays, avec 163 delegations officielles. les reservations de stand sont deja ouvertes : decision a prendre bien avant l’ete 2027.">
         <div class="when"><span class="d">16—19</span><span class="m">Nov 2027</span></div>
         <div class="what">
-          <h3>Milipol Paris 2027</h3>
+          <h3><a class="titre" href="https://www.milipol.com/fr-FR/" target="_blank" rel="noopener">Milipol Paris 2027</a></h3>
           <p class="where">Paris Nord Villepinte, France</p>
-          <p class="note">25<sup>e</sup> édition, sous l’égide du ministère de l’Intérieur français. L’édition 2025 a réuni 1 171 exposants et plus de 32 000 visiteurs de 160 pays, avec 163 délégations officielles. Les réservations de stand sont déjà ouvertes : décision à prendre bien avant l’été 2027.</p>
-          <a class="src" href="https://www.milipol.com/fr-FR/" target="_blank" rel="noopener">milipol.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d79"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d79">
+            <p class="note">25<sup>e</sup> édition, sous l’égide du ministère de l’Intérieur français. L’édition 2025 a réuni 1 171 exposants et plus de 32 000 visiteurs de 160 pays, avec 163 délégations officielles. Les réservations de stand sont déjà ouvertes : décision à prendre bien avant l’été 2027.</p>
+            <p class="infos">16 novembre 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.milipol.com/fr-FR/" target="_blank" rel="noopener">Site officiel — milipol.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -1048,10 +1694,14 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <article class="row" data-sector="securite" data-ia="1" data-start="2027-11-17" data-q="sicurezza milan, italie securite salon biennal italien security &amp; fire a fiera milano (rho), organise en simultane avec smart building expo, made expo et gee au sein de l'alliance miba. forte densite de fabricants italiens de videosurveillance, controle d'acces et interphonie, avec un programme couvrant l'intelligence artificielle, la reconnaissance vocale et l'iot appliques a la securite. l'edition 2025 a reuni 380 exposants et 20 542 operateurs de 69 pays.">
         <div class="when"><span class="d">17—19</span><span class="m">Nov 2027</span></div>
         <div class="what">
-          <h3>SICUREZZA</h3>
+          <h3><a class="titre" href="https://www.sicurezza.it/" target="_blank" rel="noopener">SICUREZZA</a></h3>
           <p class="where">Milan, Italie</p>
-          <p class="note">Salon biennal italien security & fire à Fiera Milano (Rho), organisé en simultané avec Smart Building Expo, Made expo et GEE au sein de l'alliance MIBA. Forte densité de fabricants italiens de vidéosurveillance, contrôle d'accès et interphonie, avec un programme couvrant l'intelligence artificielle, la reconnaissance vocale et l'IoT appliqués à la sécurité. L'édition 2025 a réuni 380 exposants et 20 542 opérateurs de 69 pays.</p>
-          <a class="src" href="https://www.sicurezza.it/" target="_blank" rel="noopener">sicurezza.it</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d80"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d80">
+            <p class="note">Salon biennal italien security & fire à Fiera Milano (Rho), organisé en simultané avec Smart Building Expo, Made expo et GEE au sein de l'alliance MIBA. Forte densité de fabricants italiens de vidéosurveillance, contrôle d'accès et interphonie, avec un programme couvrant l'intelligence artificielle, la reconnaissance vocale et l'IoT appliqués à la sécurité. L'édition 2025 a réuni 380 exposants et 20 542 opérateurs de 69 pays.</p>
+            <p class="infos">Du 17 au 19 novembre 2027 · Sécurité · date confirmée</p>
+            <a class="src" href="https://www.sicurezza.it/" target="_blank" rel="noopener">Site officiel — sicurezza.it</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag securite">Sécurité</span><span class="tag ia">IA</span></div>
@@ -1059,13 +1709,35 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
           <span class="eta" data-eta></span>
         </div>
       </article>
+      <article class="row" data-sector="smart" data-start="2027-11-17" data-q="smart building expo milan, italie smart city salon italien de l'integration technologique du batiment, a fiera milano, en simultane avec sicurezza et made expo. il couvre la domotique, les reseaux, l'audiovisuel et la convergence avec la surete electronique. la co-localisation avec sicurezza permet de couvrir securite et batiment intelligent en un seul deplacement.">
+        <div class="when"><span class="d">17—19</span><span class="m">Nov 2027</span></div>
+        <div class="what">
+          <h3><a class="titre" href="https://smartbuildingexpo.it/en/" target="_blank" rel="noopener">Smart Building Expo</a></h3>
+          <p class="where">Milan, Italie</p>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d81"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d81">
+            <p class="note">Salon italien de l'intégration technologique du bâtiment, à Fiera Milano, en simultané avec Sicurezza et MADE expo. Il couvre la domotique, les réseaux, l'audiovisuel et la convergence avec la sûreté électronique. La co-localisation avec Sicurezza permet de couvrir sécurité et bâtiment intelligent en un seul déplacement.</p>
+            <p class="infos">Du 17 au 19 novembre 2027 · Smart city · date confirmée</p>
+            <a class="src" href="https://smartbuildingexpo.it/en/" target="_blank" rel="noopener">Site officiel — smartbuildingexpo.it</a>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="tags"><span class="tag smart">Smart city</span></div>
+          <span class="status"><span class="dot"></span>Date confirmée</span>
+          <span class="eta" data-eta></span>
+        </div>
+      </article>
       <article class="row" data-sector="defense" data-start="2027-12-06" data-q="edex — egypt defence expo le caire, egypte defense salon de defense et de securite interieure organise sous patronage etatique a l'egypt international exhibition centre. l'edition 2025 a totalise plus de 450 exposants, plus de 40 000 visiteurs de 86 pays et plus de 100 delegations officielles. pertinent pour la surveillance perimetrique, la protection des infrastructures critiques et les contacts avec les integrateurs de rang 1 du continent.">
         <div class="when"><span class="d">6—9</span><span class="m">Déc 2027</span></div>
         <div class="what">
-          <h3>EDEX — Egypt Defence Expo</h3>
+          <h3><a class="titre" href="https://www.egyptdefenceexpo.com/" target="_blank" rel="noopener">EDEX — Egypt Defence Expo</a></h3>
           <p class="where">Le Caire, Égypte</p>
-          <p class="note">Salon de défense et de sécurité intérieure organisé sous patronage étatique à l'Egypt International Exhibition Centre. L'édition 2025 a totalisé plus de 450 exposants, plus de 40 000 visiteurs de 86 pays et plus de 100 délégations officielles. Pertinent pour la surveillance périmétrique, la protection des infrastructures critiques et les contacts avec les intégrateurs de rang 1 du continent.</p>
-          <a class="src" href="https://www.egyptdefenceexpo.com/" target="_blank" rel="noopener">egyptdefenceexpo.com</a>
+          <button class="plus" type="button" aria-expanded="false" aria-controls="d82"><span class="pm">+</span> <span class="lbl">Détails</span></button>
+          <div class="detail" id="d82">
+            <p class="note">Salon de défense et de sécurité intérieure organisé sous patronage étatique à l'Egypt International Exhibition Centre. L'édition 2025 a totalisé plus de 450 exposants, plus de 40 000 visiteurs de 86 pays et plus de 100 délégations officielles. Pertinent pour la surveillance périmétrique, la protection des infrastructures critiques et les contacts avec les intégrateurs de rang 1 du continent.</p>
+            <p class="infos">Du 6 au 9 décembre 2027 · Défense · date confirmée</p>
+            <a class="src" href="https://www.egyptdefenceexpo.com/" target="_blank" rel="noopener">Site officiel — egyptdefenceexpo.com</a>
+          </div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag defense">Défense</span></div>
@@ -1129,19 +1801,19 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
       <div class="block">
         <h2>Constitution</h2>
         <p>Périmètre retenu : sûreté et sécurité électronique, technologies de l'information, défense et sécurité intérieure, smart city, et risque géopolitique.</p>
-        <p>Zones couvertes : Maroc et Afrique, Europe, MENA et Golfe, Amériques et Asie-Pacifique.</p>
+        <p>Zones couvertes : Maroc et Afrique, Europe, MENA et Golfe, Asie, Amériques.</p>
         <p>L'intelligence artificielle n'est pas un secteur à part mais un marqueur transversal, signalé par un badge.</p>
       </div>
       <div class="block">
         <h2>Vérification</h2>
-        <p>Chaque date provient du site de l'organisateur ou d'une annonce officielle. Le lien source figure sous chaque ligne du calendrier.</p>
+        <p>Chaque date provient du site de l'organisateur ou d'une annonce officielle. Le lien source est accessible depuis le nom du salon et depuis sa fiche dépliée.</p>
         <p>Les chiffres de fréquentation cités sont ceux communiqués par les organisateurs et correspondent à l'édition précédente.</p>
         <p>Les dates restent à revérifier auprès de l'organisateur avant tout engagement financier.</p>
       </div>
       <div class="block">
         <h2>Lecture des statuts</h2>
         <p><b>Date confirmée</b> — publiée par l'organisateur.</p>
-        <p><b>Dates à verrouiller</b> — sources divergentes ou dates annoncées sans confirmation formelle. À confirmer avant tout engagement.</p>
+        <p><b>Dates à verrouiller</b> — sources divergentes, ou dates relayées par des annuaires professionnels sans confirmation de l'organisateur. À confirmer avant tout engagement.</p>
       </div>
     </div>
 
@@ -1200,13 +1872,40 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
   });
   document.getElementById("c-pays").textContent = Object.keys(pays).length;
 
-  var chips  = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  /* ---------- fiches dépliables ---------- */
+  function ouvrir(row, etat){
+    row.classList.toggle("open", etat);
+    var b = row.querySelector(".plus");
+    if (!b) return;
+    b.setAttribute("aria-expanded", String(etat));
+    b.querySelector(".pm").textContent  = etat ? "−" : "+";
+    b.querySelector(".lbl").textContent = etat ? "Réduire" : "Détails";
+  }
+
+  rows.forEach(function(row){
+    row.addEventListener("click", function(ev){
+      if (ev.target.closest("a")) return;          // les liens partent vers la source
+      ouvrir(row, !row.classList.contains("open"));
+    });
+  });
+
+  var btnTout = document.getElementById("toggle-all");
+  btnTout.addEventListener("click", function(){
+    var deplier = btnTout.textContent.indexOf("déplier") !== -1;
+    rows.forEach(function(r){
+      if (!r.classList.contains("hidden")) ouvrir(r, deplier);
+    });
+    btnTout.textContent = deplier ? "Tout replier" : "Tout déplier";
+  });
+
+  /* ---------- filtres et recherche ---------- */
+  var chips  = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
   var empty  = document.getElementById("empty");
   var champ  = document.getElementById("q");
   var filtre = "all";
 
   function sansAccent(s){
-    return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s;
+    return s.normalize ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s;
   }
 
   function apply(){
