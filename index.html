@@ -202,7 +202,6 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
     <nav class="tabs" id="tabs" aria-label="Sections">
       <a href="#calendrier" data-tab="calendrier">Calendrier</a>
       <a href="#veille" data-tab="veille">En veille</a>
-      <a href="#methode" data-tab="methode">Méthode</a>
     </nav>
   </div>
 </header>
@@ -2497,40 +2496,12 @@ sup{font-size:.62em;line-height:0;vertical-align:.42em}
   </div>
 </section>
 
-<section class="view" id="v-methode">
-  <div class="wrap sub">
-    <h1>Méthode et sources</h1>
-    <p class="deck">Comment cette liste a été constituée et comment lire les statuts.</p>
-
-    <div class="blocks">
-      <div class="block">
-        <h2>Constitution</h2>
-        <p>Périmètre retenu : sûreté et sécurité électronique, technologies de l'information, défense et sécurité intérieure, smart city, et risque géopolitique.</p>
-        <p>Zones couvertes : Maroc et Afrique, Europe, MENA et Golfe, Asie, Amériques.</p>
-        <p>L'intelligence artificielle n'est pas un secteur à part mais un marqueur transversal, signalé par un badge.</p>
-      </div>
-      <div class="block">
-        <h2>Vérification</h2>
-        <p>Chaque date provient du site de l'organisateur ou d'une annonce officielle. Le lien source est accessible depuis le nom du salon et depuis sa fiche dépliée.</p>
-        <p>Les chiffres de fréquentation cités sont ceux communiqués par les organisateurs et correspondent à l'édition précédente.</p>
-        <p>Les dates restent à revérifier auprès de l'organisateur avant tout engagement financier.</p>
-      </div>
-      <div class="block">
-        <h2>Lecture des statuts</h2>
-        <p><b>Date confirmée</b> — publiée par l'organisateur.</p>
-        <p><b>Dates à verrouiller</b> — sources divergentes, ou dates relayées par des annuaires professionnels sans confirmation de l'organisateur. À confirmer avant tout engagement.</p>
-      </div>
-    </div>
-
-    <a class="back" href="#calendrier">Retour au calendrier</a>
-  </div>
-</section>
 
 <script>
 (function(){
   "use strict";
 
-  var VIEWS = ["calendrier","veille","methode"];
+  var VIEWS = ["calendrier","veille"];
   var links = Array.prototype.slice.call(document.querySelectorAll("#tabs a"));
 
   function route(){
